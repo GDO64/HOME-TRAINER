@@ -32,13 +32,23 @@ a{color:inherit}
 <body>
 
 <style>
+#tabs{position:sticky;top:0;z-index:5;background:var(--hero);color:#eef8f6;display:flex;gap:4px;padding:6px max(4vw,16px);overflow-x:auto}
+#tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;flex:none;padding:8px 16px;font-size:18px}
+#tabs button[aria-selected=true]{border-color:var(--hot)}#tabs #bset{margin-left:auto;font-weight:400}
+:root{--up:light-dark(#c2410c,#ff9a6b);--down:light-dark(#1560bd,#7db8ff);--bande:light-dark(#b5dcd7,#245754)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:0;max-width:none}.up{color:var(--up)}.down{color:var(--down)}
+svg.gr{display:block;width:100%}.gr text{font:14px Roboto,system-ui,sans-serif;fill:var(--mute)}.gr .nm{font-weight:600;fill:var(--ink)}
+.gr .bd{fill:var(--bande)}.gr .ax{stroke:var(--line)}.gr path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.gr .p0{stroke:var(--ink)}.gr .p1{stroke:var(--up)}.gr .p2{stroke:var(--down)}.gr .now{stroke:var(--hot);stroke-width:2}
+</style>
+<nav id="tabs" role="tablist"><button role="tab" data-t="seance" aria-selected="true">Séance</button><button role="tab" data-t="plan" aria-selected="false">Plan</button><button role="tab" data-t="suivi" aria-selected="false">Suivi</button><button role="tab" data-t="rep" aria-selected="false">Repères</button><button id="bset">Réglages</button></nav>
+<style>
 #hero{background:var(--hero);color:#eef8f6;padding-bottom:0}
 #hero h1{font-size:clamp(34px,5vw,50px)}
 #hero .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
 #hprof{height:clamp(130px,24vh,230px);margin-top:26px}
 #hinfo{font-size:19px;margin:10px 0 18px}
 </style>
-<header id="hero" class="band"><div class="in">
+<header id="hero" class="band" data-v="seance"><div class="in">
 <p id="hwhen" style="margin-top:0">Home-trainer après 50 ans, plan hiver sur 6 semaines</p>
 <div class="top"><div><h1 id="htitle">Votre prochaine séance</h1><p id="hinfo"></p></div>
 <div class="row" style="margin-bottom:18px"><button class="go" id="hgo" style="font-size:21px;min-height:60px;padding-inline:30px">Commencer</button></div></div>
@@ -64,7 +74,7 @@ a{color:inherit}
 #cap pre{white-space:pre-wrap;font-size:15px;background:var(--soft);padding:14px;margin:12px 0}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 </style>
-<section id="cap" class="band" style="padding-bottom:0"><div class="in">
+<section id="cap" class="band" data-v="seance" style="padding-bottom:0"><div class="in">
 <h2>Capteurs</h2>
 <p id="bmsg" role="status">Fermez l'application Wahoo (elle ne doit pas commander le KICKR en même temps), puis connectez la ceinture (portée et humidifiée) et le KICKR (branché, quelques tours de pédales pour le réveiller).</p>
 <div class="row"><button id="bhr">Connecter la ceinture</button><button id="bkk">Connecter le KICKR</button></div>
@@ -79,8 +89,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <div class="row"><button id="et1">Essai 50 W</button><button id="et2">Essai 80 W</button><button id="et0">Relâcher</button><span id="est" role="status"></span></div></div>
 <details><summary>Diagnostic Bluetooth</summary><pre id="diag"></pre><button id="bdiag">Copier le diagnostic</button></details>
 </div></section>
-<section id="plan" class="band"><div class="in">
-<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Le plan, semaine par semaine</h2><button id="bset">Réglages</button></div>
+<section id="plan" class="band" data-v="plan"><div class="in">
+<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Le plan, semaine par semaine</h2></div>
 <div id="weeks"></div>
 </div></section>
 
@@ -90,7 +100,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 #zt div{padding:18px 16px}#zt strong{display:block;font:700 clamp(28px,4.4vw,46px)/1 var(--h);margin:6px 0}
 @media(max-width:700px){#zt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section id="zones" class="band"><div class="in">
+<section id="zones" class="band" data-v="rep"><div class="in">
 <h2>Vos quatre intensités</h2>
 <p id="zsrc"></p>
 <div id="zt"></div>
@@ -103,7 +113,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 #bars .t{height:26px;background:var(--soft);border-radius:4px;overflow:hidden}#bars .t i{display:block;height:100%;background:var(--z2)}
 #log{list-style:none;padding:0;margin:18px 0}#log li{display:flex;gap:14px;justify-content:space-between;align-items:center;border-top:1.5px solid var(--line);padding:12px 0}
 </style>
-<section id="suivi" class="band"><div class="in">
+<section id="suivi" class="band" data-v="suivi"><div class="in">
 <h2>Suivi</h2>
 <p id="tot"></p>
 <div id="bars"></div>
@@ -113,7 +123,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </div></section>
 
 <style>#rep{background:var(--soft)}#rep .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px 40px;margin-top:22px}#rep ul{padding-left:20px;margin:.5em 0}#rep li{margin:.35em 0}</style>
-<section id="rep" class="band"><div class="in">
+<section id="rep" class="band" data-v="rep"><div class="in">
 <h2>À savoir avant de pédaler</h2>
 <div class="c">
 <div><h3>Arrêter et consulter</h3><ul>
@@ -160,31 +170,42 @@ dialog .prof{height:110px}
 <p id="serr" role="alert" style="color:var(--hotink);margin:0"></p>
 <div class="row"><button class="go">Enregistrer</button><button type="button" id="sx">Annuler</button></div></form></dialog>
 
+<dialog id="dgr" aria-labelledby="gt" style="width:min(1100px,96vw)"><div class="p"><h2 id="gt"></h2><p id="ga" style="margin:0"></p><p class="leg"><span>Bande : consigne</span><span>Trait : vous</span><span class="up">orange, au-dessus</span><span class="down">bleu, en dessous</span></p><svg id="gsvg" class="gr" style="height:min(420px,55vh)" role="img" aria-label="Consigne et valeurs mesurées"></svg><div><button id="gx">Fermer</button></div></div></dialog>
+
 <dialog id="dlog" aria-labelledby="lt"><form id="flog"><h2 id="lt">Séance terminée</h2>
 <div class="f2"><label>Date<input id="ldate" type="date" required></label><label>Durée (min)<input id="lmin" type="number" min="1" max="300" inputmode="numeric" required></label>
 <label>Pouls moyen<input id="lhr" type="number" min="40" max="220" inputmode="numeric" placeholder="facultatif"></label></div>
+<p id="ladh" style="margin:0"></p>
 <label>Effort ressenti<select id="lrpe"></select></label>
 <label>Notes<textarea id="lnote" rows="3" maxlength="600" placeholder="Résistance, sensations, sommeil"></textarea></label>
 <div class="row"><button class="go">Enregistrer</button><button type="button" id="ldel">Supprimer</button><button type="button" id="lx">Annuler</button></div></form></dialog>
 
 <style>
-#play{position:fixed;inset:0;z-index:9;color:#0b2627;background:var(--z2);display:grid;grid-template-rows:auto minmax(min-content,1fr) auto auto;padding:max(14px,env(safe-area-inset-top)) max(3vw,16px) max(14px,env(safe-area-inset-bottom));gap:10px;transition:background .6s;overflow:auto}
+#play{position:fixed;inset:0;z-index:9;color:#0b2627;background:var(--z2);display:grid;grid-template-rows:auto auto minmax(min-content,1fr) auto;padding:max(14px,env(safe-area-inset-top)) max(3vw,16px) max(14px,env(safe-area-inset-bottom));gap:10px;transition:background .6s;overflow:auto}
 #play .hd{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-#play .mid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:24px}
-#pname{font:700 clamp(30px,5vw,60px)/1 var(--h)}
-#pt{font:700 clamp(110px,25vw,300px)/.85 var(--h);font-variant-numeric:tabular-nums}
-#pcue{font-size:clamp(18px,2.2vw,25px);margin:12px 0 0}
-#pt2 div{border-top:2px solid #0b262755;padding:10px 0;font-size:18px}#pt2 strong{display:block;font:700 clamp(32px,5vw,58px)/1 var(--h)}
+#play .mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:28px}
+#play.nogr .mid{grid-template-columns:1fr}#play.nogr{grid-template-rows:auto minmax(min-content,1fr) auto auto}
+#pname{font:700 clamp(26px,3.4vw,42px)/1 var(--h)}
+#pt{font:700 clamp(84px,14vw,170px)/.9 var(--h);font-variant-numeric:tabular-nums}#play.nogr #pt{font-size:clamp(110px,26vw,300px)}
+#pcue{font-size:clamp(17px,1.8vw,21px);margin:6px 0 0}
+#pt2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pt2 div{border-top:3px solid #0b2627;padding-top:8px;font-size:17px}#pt2 strong{display:block;font:700 clamp(38px,6.4vw,76px)/1 var(--h);font-variant-numeric:tabular-nums}
+#pt2 .s{display:block;margin-top:6px;padding:5px 8px;border-radius:5px;font-weight:600;min-height:36px}#pt2 .s.ok{background:#0b2627;color:#fff}#pt2 .s.p1{background:#fff;color:#a83208}#pt2 .s.p2{background:#fff;color:#1560bd}
+#pgr{background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}#pgr .row{justify-content:space-between}#pgr button{min-height:44px;padding:4px 14px;font-size:16px}
+#psvg{height:clamp(150px,calc(100dvh - 530px),440px)}
+#pinf{display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline;justify-content:space-between}#pinf p{margin:6px 0 0}
+#pbas{position:sticky;bottom:0;background:inherit;display:flex;gap:12px;align-items:center;padding-top:4px}#pbas .ct{flex:1.3}#pbas #ectl{flex:1;margin:0!important;gap:8px}#pbas #ectl button{padding-inline:12px}
+@media(max-width:1000px){#pbas{flex-direction:column;align-items:stretch}#pbas #ectl,#pbas .ct{flex:none}#psvg{height:clamp(180px,calc(100dvh - 620px),440px)}}
 #pprof{height:80px;position:relative}#pprof i{background:#0b262766}#pprof i.on{background:#0b2627}#pcur{position:absolute;top:-6px;bottom:0;width:3px;background:#fff}
 #play .ct{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:12px}#play .ct button{min-height:68px;font-size:21px}#pp{background:#0b2627;color:#fff;border-color:#0b2627}
 #pwarn{margin:0;font-size:16px;max-width:none}
-@media(max-width:640px){#play .mid{grid-template-columns:1fr;gap:12px;align-content:center}#pt2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#play .ct button{padding:4px;font-size:16px}#pt2 div{font-size:15px}#pt{font-size:36vw}}
+@media(max-width:700px){#play .mid{grid-template-columns:1fr;gap:10px}#pt2 div{font-size:15px}#pt2 .s{font-size:14px;padding:4px}#play .ct button{padding:4px;font-size:16px}}
 </style>
 <div id="play" role="dialog" aria-modal="true" aria-label="Séance en cours" hidden>
 <div class="hd"><span id="phd"></span><span class="row"><button id="psnd"></button><button id="pvoi" hidden></button><button id="pend">Terminer</button></span></div>
 <div class="mid"><div><div id="pname" aria-live="polite"></div><div id="pt" role="timer"></div><p id="pcue"></p></div><div id="pt2"></div></div>
-<div><div id="pprof" class="prof"></div><p id="pnext" style="font-size:19px;max-width:none"></p><p id="pwarn">Douleur thoracique, palpitations, malaise, essoufflement anormal : arrêtez et consultez.</p></div>
-<div><div id="ectl" class="row" hidden style="margin-bottom:10px"><button id="em">− 5 W</button><button id="ep">+ 5 W</button><button id="er">Relâcher la résistance</button><span id="es" style="font-size:19px;font-weight:600" role="status"></span></div>
+<div><div id="pgr"><div class="row"><p class="leg"><span>Bande : consigne</span><span>Trait : vous</span><span class="up">orange, au-dessus</span><span class="down">bleu, en dessous</span></p><button id="pvue">Zoom 5 min</button></div><svg id="psvg" class="gr" role="img" aria-label="Consigne et valeurs mesurées"></svg></div><div id="pprof" class="prof"></div><div id="pinf"><p id="pnext" style="font-size:19px;max-width:none"></p><p id="pwarn">Douleur thoracique, palpitations, malaise, essoufflement anormal : arrêtez et consultez.</p></div></div>
+<div id="pbas"><div id="ectl" class="row" hidden style="margin-bottom:10px"><button id="em">− 5 W</button><button id="ep">+ 5 W</button><button id="er">Relâcher la résistance</button><span id="es" style="font-size:19px;font-weight:600" role="status"></span></div>
 <div class="ct"><button id="pb">Bloc précédent</button><button id="pp">Pause</button><button id="pn">Bloc suivant</button></div></div>
 </div>
 
@@ -233,7 +254,7 @@ const bpm=z=>Math.round(hm()*Z[z].lo/100)+' à '+Math.round(hm()*Z[z].hi/100);
 const ttl=s=>N[s.k]+', '+s.d+' min';
 const prof=g=>g.map(x=>`<i style="flex:${x.s} 1 0;height:${[0,28,50,74,100][x.z]}%;background:var(--z${x.z})"></i>`).join('');
 
-const mtx=m=>{if(!m)return'';const p=[];for(const z of[1,2,3,4])if(m[z]&&(m[z].w!=null||m[z].hr!=null))p.push('zone '+z+' : '+[m[z].w!=null?esc(m[z].w)+' W':'',m[z].hr!=null?esc(m[z].hr)+' bpm':''].filter(Boolean).join(' à '));if(m.max)p.push('pouls max '+esc(m.max));return p.length?'<br><span class="mute">Mesuré, '+p.join(' ; ')+'</span>':''};
+const mtx=m=>{if(!m)return'';const p=[];for(const z of[1,2,3,4])if(m[z]&&(m[z].w!=null||m[z].hr!=null))p.push('zone '+z+' : '+[m[z].w!=null?esc(m[z].w)+' W':'',m[z].hr!=null?esc(m[z].hr)+' bpm':''].filter(Boolean).join(' à '));if(m.max)p.push('pouls max '+esc(m.max));const a=adhT(m.adh);return(a?'<br><strong>'+esc(a)+'</strong>':'')+(p.length?'<br><span class="mute">Mesuré, '+p.join(' ; ')+'</span>':'')};
 function render(){
  const n=nextS(),t=st();
  $('hgo').hidden=!n;
@@ -250,7 +271,7 @@ function render(){
  $('tot').textContent=act.length+' séance'+(act.length>1?'s':'')+' de vélo sur 17, '+act.reduce((a,l)=>a+l.min,0)+' min sur 900.';
  $('bars').innerHTML=PLAN.map((w,i)=>{const p=w.reduce((x,y)=>x+y[1],0),d=act.filter(l=>S[l.s].w===i).reduce((a,l)=>a+l.min,0);return `<div class="b"><span>Semaine ${i+1}</span><div style="width:${p/1.95}%" class="t"><i style="width:${Math.min(100,d/p*100)}%"></i></div><span>${d} / ${p} min</span></div>`}).join('');
  L.sort((a,b)=>b.at<a.at?-1:1);
- $('log').innerHTML=L.length?L.map(l=>`<li><span><strong>${esc(S[l.s]?N[S[l.s].k]+', semaine '+(S[l.s].w+1):l.s)}</strong>${l.old?' (refaite ensuite)':''}<br><span class="mute">${esc(fd(pd(l.date)))}, ${esc(l.min)} min${l.rpe?', Borg '+esc(l.rpe):''}${l.hr?', '+esc(l.hr)+' bpm':''}</span>${mtx(l.mes)}${l.note?'<br>'+esc(l.note):''}</span><button data-l="${esc(l.id)}">Modifier</button></li>`).join(''):'<li>Aucune séance enregistrée. La première s\'ajoutera ici à la fin du minuteur.</li>';
+ $('log').innerHTML=L.length?L.map(l=>`<li><span><strong>${esc(S[l.s]?N[S[l.s].k]+', semaine '+(S[l.s].w+1):l.s)}</strong>${l.old?' (refaite ensuite)':''}<br><span class="mute">${esc(fd(pd(l.date)))}, ${esc(l.min)} min${l.rpe?', Borg '+esc(l.rpe):''}${l.hr?', '+esc(l.hr)+' bpm':''}</span>${mtx(l.mes)}${l.note?'<br>'+esc(l.note):''}</span><span class="row" style="flex:none">${l.mes&&l.mes.tr?`<button data-g="${esc(l.id)}">Graphique</button>`:''}<button data-l="${esc(l.id)}">Modifier</button></span></li>`).join(''):'<li>Aucune séance enregistrée. La première s\'ajoutera ici à la fin du minuteur.</li>';
  $('csv').hidden=!L.length}
 
 /* fenêtres */
@@ -261,7 +282,7 @@ function openS(id){sel=S[id];$('dt').textContent=ttl(sel);$('dw').textContent=se
  const d=doneOf(id);$('dman').textContent=d?'Modifier l\'enregistrement':'Déjà faite, la noter';$('dses').showModal()}
 let ed=null;
 function openL(s,min,id,dr){const l=id&&docs[id]||{};ed={s,id:id||null};mes=dr&&dr.mes||l.mes||null;const v=dr||{date:l.date||iso(new Date()),min:l.min||min,hr:l.hr||'',rpe:l.rpe||'',note:l.note||''};
- $('lt').textContent=N[S[s].k]+', semaine '+(S[s].w+1);$('ldate').value=v.date;$('lmin').value=v.min;$('lhr').value=v.hr;$('lrpe').value=v.rpe;$('lnote').value=v.note;$('ldel').textContent='Supprimer';$('ldel').hidden=!id;$('dlog').showModal();draft()}
+ $('lt').textContent=N[S[s].k]+', semaine '+(S[s].w+1);$('ldate').value=v.date;$('lmin').value=v.min;$('lhr').value=v.hr;$('lrpe').value=v.rpe;$('lnote').value=v.note;$('ldel').textContent='Supprimer';$('ldel').hidden=!id;$('ladh').textContent=adhT(mes&&mes.adh);$('dlog').showModal();draft()}
 const draft=()=>LS('draft',{ed,v:{mes,date:$('ldate').value,min:$('lmin').value,hr:$('lhr').value,rpe:$('lrpe').value,note:$('lnote').value}});
 $('lrpe').innerHTML='<option value="">Non noté</option>'+Object.entries(RPE).map(([k,v])=>`<option value="${k}">${k}${v?' : '+v:''}</option>`).join('');
 $('flog').addEventListener('input',draft);$('dlog').addEventListener('close',()=>LS('draft',null));
@@ -276,8 +297,8 @@ $('fset').addEventListener('submit',e=>{e.preventDefault();const d=[0,1,2].map(i
 $('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)return openS(b.dataset.s);
  if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer : tout décaler d\'une semaine';return}
  const w=+b.dataset.redo,t=st();logs().filter(l=>S[l.s].w===w&&!l.old).forEach(({id,...l})=>save(id,{...l,old:true}));save('reglages',{...t,shift:t.shift.map((x,i)=>i>=w?x+7:x)})});
-$('log').addEventListener('click',e=>{const i=e.target.dataset.l;if(i)openL(docs[i].s,0,i)});
-$('csv').onclick=async()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',t='Date;Semaine;Séance;Minutes;Borg;Pouls moyen;Pouls max;Watts moyens;Watts zone 2;Pouls zone 2;Notes\n'+logs().map(l=>[l.date,S[l.s].w+1,N[S[l.s].k],l.min,l.rpe||'',l.hr||'',l.mes?.max||'',l.mes?.all?.w??'',l.mes?.[2]?.w??'',l.mes?.[2]?.hr??'',q(l.note)].join(';')).join('\n');try{await navigator.clipboard.writeText(t);$('csv').textContent='Copié'}catch(e){$('csv').textContent='Copie refusée par le navigateur'}setTimeout(()=>$('csv').textContent='Copier le journal en tableau',2500)};
+$('log').addEventListener('click',e=>{const i=e.target.dataset.l;if(i)openL(docs[i].s,0,i);const g=e.target.dataset.g;if(g){const l=docs[g];$('gt').textContent=ttl(S[l.s])+', '+fd(pd(l.date));$('ga').textContent=adhT(l.mes.adh);$('dgr').showModal();chart($('gsvg'),S[l.s],l.mes.tr,{})}});$('gx').onclick=()=>$('dgr').close();
+$('csv').onclick=async()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',t='Date;Semaine;Séance;Minutes;Borg;Pouls moyen;Pouls max;Watts moyens;Watts zone 2;Pouls zone 2;Puissance dans la cible (%);Cadence dans la cible (%);Pouls dans la cible (%);Notes\n'+logs().map(l=>[l.date,S[l.s].w+1,N[S[l.s].k],l.min,l.rpe||'',l.hr||'',l.mes?.max||'',l.mes?.all?.w??'',l.mes?.[2]?.w??'',l.mes?.[2]?.hr??'',l.mes?.adh?.w??'',l.mes?.adh?.c??'',l.mes?.adh?.h??'',q(l.note)].join(';')).join('\n');try{await navigator.clipboard.writeText(t);$('csv').textContent='Copié'}catch(e){$('csv').textContent='Copie refusée par le navigateur'}setTimeout(()=>$('csv').textContent='Copier le journal en tableau',2500)};
 
 /* minuteur */
 let run=null,tm=null,ac=null,wl=null,tts=null,snd=LS('snd')??true,voi=LS('voi')??false,shown=-1;
@@ -287,10 +308,10 @@ const lock=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){
 const unlock=()=>{try{wl&&wl.release()}catch(e){}wl=null};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const at=()=>{let a=0;const g=S[run.id].g;for(let i=0;i<g.length;i++){if(run.pos<a+g[i].s)return{i,a,x:g[i]};a+=g[i].s}return null};
-const keep=()=>LS('run',run&&{id:run.id,pos:run.pos,real:run.real,acc:run.acc});
+const keep=()=>LS('run',run&&{id:run.id,pos:run.pos,real:run.real,acc:run.acc,tr:run.tr});
 const say=x=>{if(voi&&tts)tts.speak(x.n.replace('–','')+'. '+(x.z&&S[run.id].k!=='r'?'Zone '+x.z+'. ':'')+x.q,{language:'fr'}).catch(()=>{})};
 function show(id){held=false;emsg='';eng=false;okc=low=hot=crit=0;clearTimeout(tst);tst=null;$('pprof').innerHTML=prof(S[id].g).replace(/background:[^"]*/g,'')+'<span id="pcur"></span>';$('play').hidden=false;document.body.style.overflow='hidden';shown=-1;labels();$('pp').focus()}
-function startRun(id){run={id,pos:0,real:0,acc:{},on:true,last:Date.now()};audio();lock();show(id);loop()}
+function startRun(id){run={id,pos:0,real:0,acc:{},tr:{b:BIN,w:[],c:[],h:[],t:[]},on:true,last:Date.now()};audio();lock();show(id);loop()}
 function loop(){clearInterval(tm);tm=setInterval(tick,200);tick()}
 function tick(){if(!run)return;const n=Date.now(),b=at();if(run.on){const d=(n-run.last)/1000,o=run.pos;run.pos+=d;run.real+=d;run.last=n;if(b&&Math.floor(run.real)!==Math.floor(run.real-d))sample(b,o-b.a);
   if(b&&d<2){const e=b.a+b.x.s;for(const k of[3,2,1])if(o<e-k&&run.pos>=e-k)beep(660,.14)}
@@ -304,18 +325,51 @@ function draw(c){const s=S[run.id],T=s.d*60,x=c.x;
  const m=run.pos%900,drink=s.k!=='r'&&run.pos>=900&&m<25;$('pcue').textContent=drink?'Pensez à boire quelques gorgées. '+x.q:x.q;
  $('pt').textContent=mmss(c.a+x.s-run.pos);$('pcur').style.left=run.pos/T*100+'%';
  $('phd').textContent=ttl(s)+', reste '+mmss(T-run.pos);$('pp').textContent=run.on?'Pause':run.pos?'Reprendre':'Démarrer'}
-function tgt(k,t,x){if(k)return;$('pt2').innerHTML=`<div>Pouls<strong id="lh">–</strong><span id="lht">${t.beta?Z[x.z].t:'Cible '+bpm(x.z)}</span></div><div>Cadence<strong id="lc">–</strong><span>Cible ${x.c}</span></div><div>Puissance<strong id="lw">–</strong><span>Ressenti Borg ${Z[x.z].r}</span></div>`;live()}
-function live(){const h=val('hr'),w=val('w'),c=val('c'),s=v=>v==null?'–':Math.round(v);$('vhr').textContent=s(h);$('vw').textContent=s(w);$('vc').textContent=s(c);
- if(!run||!$('lh'))return;$('lh').textContent=s(h);$('lw').textContent=w==null?'–':s(w)+' W';$('lc').textContent=s(c);
- const a=at();if(!a)return;const t=st(),z=a.x.z,lo=Math.round(hm()*Z[z].lo/100),hi=Math.round(hm()*Z[z].hi/100),el=run.pos-a.a;
- let m=t.beta?Z[z].t:'Cible '+bpm(z);if(!t.beta&&h!=null){if(h>hi&&(el>60||z>2))m+=' : trop haut, relâchez';else if(h<lo&&z>1&&el>90)m+=' : un peu bas';else if(h>=lo&&h<=hi)m+=' : dans la cible'}$('lht').textContent=m}
+const UN={w:'W',c:'tr/min',h:'bpm'},LAG={w:15,c:15,h:90},BIN=2;
+const cad=x=>{const m=x.c.match(/\d+/g);return m?[+m[0],m[1]?+m[1]:null]:null};
+// fourchette cible : puissance à ±10 % (8 W au minimum), cadence et pouls selon le bloc
+const ptol=t=>[t-Math.max(8,t*.1),t+Math.max(8,t*.1)];
+const band=(f,x,t)=>f==='w'?(t?ptol(t):null):f==='c'?cad(x):st().beta?null:[x.z>1?Math.round(hm()*Z[x.z].lo/100):null,Math.round(hm()*Z[x.z].hi/100)];
+const pos3=(v,b)=>!b?0:b[1]!=null&&v>b[1]?1:b[0]!=null&&v<b[0]?2:0;
+const segAt=(g,s)=>{let a=0;for(const x of g){if(s<a+x.s)return{x,a};a+=x.s}return null};
+const nz=v=>v==null||!isFinite(v)?null:+v;
+const smooth=(a,i,n)=>{let s=0,k=0;for(let j=Math.max(0,i-n+1);j<=i;j++){const v=nz(a[j]);if(v!=null){s+=v;k++}}return nz(a[i])==null||!k?null:s/k};
+function adh(s,tr){const o={};for(const f of['w','c','h']){let n=0,ok=0;const a=tr[f]||[];for(let i=0;i<a.length;i++){const v=smooth(a,i,tr.b<5?3:1),q=segAt(s.g,i*tr.b);if(v==null||!q||i*tr.b-q.a<LAG[f])continue;const b=band(f,q.x,nz(tr.t[i]));if(!b)continue;n++;if(!pos3(v,b))ok++}if(n>=5)o[f]=Math.round(ok/n*100)}return o}
+const adhT=o=>{const p=[];if(o)for(const[f,n]of[['w','puissance'],['c','cadence'],['h','pouls']])if(o[f]!=null)p.push(n+' '+(+o[f])+' %');return p.length?'Temps dans la cible : '+p.join(', '):''};
+const pack=(tr,k)=>{const o={b:tr.b*k};for(const f of['w','c','h','t']){const a=tr[f]||[];o[f]=[];for(let i=0;i<a.length;i+=k){const v=a.slice(i,i+k).map(nz).filter(x=>x!=null);o[f].push(v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null)}}return o};
+function chart(el,s,tr,o){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const T=s.d*60,L=58,R=8,B=20,win=o.win,t0=win?Math.max(0,Math.min(T-300,o.pos-210)):0,t1=win?t0+300:T,X=t=>L+(t-t0)/(t1-t0)*(W-L-R),lh=(H-B)/3,b=tr.b;
+ const tw=t=>{const v=nz(tr.t[Math.floor(t/b)]);if(v)return v;const q=segAt(s.g,t);return o.live&&q?zw(q.x.z):null};
+ let mw=60;for(let t=0;t<T;t+=10)mw=Math.max(mw,(tw(t)||0)*1.3);
+ const lanes=[['w','Watts',20,Math.ceil(mw/10)*10],['c','Tr/min',60,112],['h','Pouls',80,Math.round(hm()/10)*10]];let out='';
+ const step=win?60:s.d>60?900:600;for(let t=Math.ceil(t0/step)*step;t<=t1;t+=step){const x=X(t);out+=`<line class="ax" x1="${x}" x2="${x}" y1="0" y2="${H-B}"/><text x="${x}" y="${H-4}" text-anchor="${t===t0?'start':t>=t1?'end':'middle'}">${t/60} min</text>`}
+ lanes.forEach(([f,n,lo,hi],k)=>{const y0=k*lh+6,y1=(k+1)*lh-6,Y=v=>y1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(y1-y0);
+  out+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y1}" y2="${y1}"/><text class="nm" x="0" y="${y0+13}">${n}</text>`;
+  let c=null;const fl=()=>{if(c&&c.k){const q=c.b,t=Y(q[1]??hi),m=Y(q[0]??lo);out+=`<rect class="bd" x="${X(c.s)}" y="${t}" width="${Math.max(0,X(c.e)-X(c.s))}" height="${Math.max(3,m-t)}"/>`;if(X(c.e)-X(c.s)>64&&f!=='h'){const lab=f==='w'?c.w:q[1]?q[0]+'-'+q[1]:q[0]+'+';out+=`<text x="${X(c.s)+5}" y="${Math.max(y0+11,t-4)}">${lab}</text>`}}};
+  for(let t=Math.floor(t0/b)*b;t<t1;t+=b){const q=segAt(s.g,t);if(!q)break;const w=f==='w'?tw(t):0,bd=band(f,q.x,w),ky=bd?bd.join()+(f==='w'?w:''):'';if(!c||c.k!==ky){fl();c={k:ky,b:bd,s:Math.max(t,t0),w}}c.e=Math.min(t+b,t1)}fl();
+  const a=tr[f]||[],sm=b<5?(win?2:5):1,P=['','',''];let pv=null,st=Math.max(1,win?1:Math.floor((t1-t0)/b/(W/2)));
+  for(let i=Math.floor(t0/b);i<=Math.min(a.length-1,t1/b);i+=st){const v=smooth(a,i,sm);if(v==null){pv=null;continue}const t=i*b+b/2,q=segAt(s.g,t),x=X(Math.max(t0,t)).toFixed(1),y=Y(v).toFixed(1),z=q?pos3(v,band(f,q.x,f==='w'?tw(t):0)):0;if(pv)P[z]+=`M${pv}L${x} ${y}`;pv=x+' '+y}
+  P.forEach((d,z)=>{if(d)out+=`<path class="p${z}" d="${d}"/>`})});
+ if(o.live)out+=`<line class="now" x1="${X(o.pos)}" x2="${X(o.pos)}" y1="0" y2="${H-B}"/>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=out}
+let vue=LS('vue')||false;
+const TL=[['w','lw','Puissance (W)'],['c','lc','Cadence (tr/min)'],['h','lh','Pouls (bpm)']];
+function tgt(k,t,x){$('play').classList.toggle('nogr',k);$('pgr').hidden=k;$('pprof').hidden=!k;if(k)return;$('pt2').innerHTML=TL.map(([f,i,n])=>`<div>${n}<strong id="${i}">–</strong><span id="${i}t"></span><span class="s" id="${i}s"></span></div>`).join('');live()}
+function live(){const V={w:val('w'),c:val('c'),h:val('hr')},s=v=>v==null?'–':Math.round(v);$('vhr').textContent=s(V.h);$('vw').textContent=s(V.w);$('vc').textContent=s(V.c);
+ if(!run||!$('lh')||S[run.id].k==='r')return;const a=at();if(!a)return;const el=run.pos-a.a,i=Math.floor(run.pos/BIN);
+ for(const[f,d]of TL){const tg=f==='w'?zw(a.x.z):0,b=band(f,a.x,tg),e=$(d+'s');$(d).textContent=s(V[f]);
+  $(d+'t').textContent=f==='w'?'Consigne '+tg:f==='c'?(b?'Consigne '+a.x.c:'Consigne libre'):b?(b[0]==null?'Consigne : sous '+b[1]:'Consigne '+b[0]+' à '+b[1]):'Au ressenti : '+Z[a.x.z].t.toLowerCase();
+  const sm=smooth(run.tr[f],i,3)??smooth(run.tr[f],i-1,3),v=V[f]==null?null:sm??V[f];let t='',c='s';
+  if(v==null)t='Pas de signal';else if(!b)t='Libre';else{const z=pos3(v,b);if(!z){t='Dans la cible';c='s ok'}else if(z===2&&el<LAG[f])t='En transition';else{const g=f==='w'?Math.abs(v-tg):z===1?v-b[1]:b[0]-v;t=(z===1?'▲ ':'▼ ')+Math.max(1,Math.round(g))+(z===1?' au-dessus':' en dessous');c='s p'+z}}
+  e.textContent=t;e.className=c}
+ if($('pcue').dataset.h!==a.x.q)$('pcue').dataset.h=a.x.q;
+ const now=Date.now();if(now-(live.t||0)>1900||live.f){live.t=now;live.f=false;chart($('psvg'),S[run.id],run.tr,{live:true,pos:run.pos,win:vue})}}
 function labels(){$('psnd').textContent=snd?'Bips : oui':'Bips : non';$('pvoi').textContent=voi?'Voix : oui':'Voix : non';$('pvoi').hidden=!tts;$('pend').textContent='Terminer'}
 function close(){clearInterval(tm);unlock();if(tts)try{tts.stop()}catch(e){}run=null;keep();free();$('play').hidden=true;document.body.style.overflow=''}
 const put=(k,f,v)=>{if(v==null)return;const q=(run.acc[k]=run.acc[k]||{}),e=(q[f]=q[f]||[0,0]);e[0]+=v;e[1]++};
-function sample(b,el){const v={hr:val('hr'),w:val('w'),c:val('c')};for(const f in v){put('all',f,v[f]);if(b.x.s>=180&&el>60)put(b.x.z,f,v[f])}if(v.hr!=null)run.acc.max=Math.max(run.acc.max||0,v.hr)}
+function sample(b,el){const v={hr:val('hr'),w:val('w'),c:val('c')};if(S[run.id].k!=='r'){const i=Math.floor(run.pos/BIN),t=run.tr,m=(f,x)=>{if(x==null)return;const o=nz(t[f][i]);t[f][i]=Math.round(o==null||f==='t'?x:(o+x)/2)};m('w',v.w);m('c',v.c);m('h',v.hr);if(v.w!=null||v.c!=null||v.hr!=null)m('t',zw(b.x.z))}for(const f in v){put('all',f,v[f]);if(b.x.s>=180&&el>60)put(b.x.z,f,v[f])}if(v.hr!=null)run.acc.max=Math.max(run.acc.max||0,v.hr)}
 const avg=a=>{const o={};for(const k in a)if(k!=='max'){o[k]={};for(const f in a[k])o[k][f]=Math.round(a[k][f][0]/a[k][f][1])}if(a.max)o.max=a.max;return o};
 let mes=null;
-function finish(){mes=avg(run.acc||{});const ms=mes;const id=run.id,m=Math.max(1,Math.round(run.real/60));beep(880,1.4);close();const d=doneOf(id);openL(id,m,d&&d.id);mes=ms;$('lmin').value=m;if(ms.all&&ms.all.hr)$('lhr').value=ms.all.hr;draft()}
+function finish(){mes=avg(run.acc||{});if(run.tr.t.length){mes.adh=adh(S[run.id],run.tr);mes.tr=pack(run.tr,5)}const ms=mes;const id=run.id,m=Math.max(1,Math.round(run.real/60));beep(880,1.4);close();const d=doneOf(id);openL(id,m,d&&d.id);mes=ms;$('lmin').value=m;if(ms.all&&ms.all.hr)$('lhr').value=ms.all.hr;$('ladh').textContent=adhT(ms.adh);draft()}
 $('pp').onclick=()=>{audio();run.on=!run.on;run.last=Date.now();if(!run.on)free();run.on?lock():unlock();if(!run.on&&tts)try{tts.stop()}catch(e){}keep();tick()};
 $('pn').onclick=()=>{const c=at();run.last=Date.now();run.pos=c.a+c.x.s;keep();tick()};
 $('pb').onclick=()=>{const c=at(),g=S[run.id].g;run.last=Date.now();run.pos=run.pos-c.a>3||!c.i?c.a:c.a-g[c.i-1].s;keep();tick()};
@@ -406,11 +460,16 @@ $('bhr').onclick=()=>link('hr');$('bkk').onclick=()=>link('kk');
 $('bdiag').onclick=async()=>{try{await navigator.clipboard.writeText($('diag').textContent+'\n'+navigator.userAgent);$('bdiag').textContent='Copié'}catch(e){$('bdiag').textContent='Copie refusée'}setTimeout(()=>$('bdiag').textContent='Copier le diagnostic',2500)};
 render();
 const r0=LS('run'),d0=LS('draft');
-if(r0&&S[r0.id]){run={...r0,on:false,last:Date.now()};show(run.id);loop()}
+if(r0&&S[r0.id]){run={...r0,tr:r0.tr||{b:BIN,w:[],c:[],h:[],t:[]},on:false,last:Date.now()};show(run.id);loop()}
 else if(d0&&d0.ed&&S[d0.ed.s])openL(d0.ed.s,0,d0.ed.id,d0.v);
 
 
-showD();setInterval(live,500);eshow();setInterval(ctrl,1000);
+showD();setInterval(live,500);
+$('tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
+function tab(t){document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==t);document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));scrollTo(0,0)}
+tab('seance');
+const lv=()=>$('pvue').textContent=vue?'Séance entière':'Zoom 5 min';lv();$('pvue').onclick=()=>{vue=!vue;LS('vue',vue);lv();live.f=true;live()};
+addEventListener('resize',()=>{live.f=true});eshow();setInterval(ctrl,1000);
 
 /* voix, sauvegarde, hors ligne */
 if('speechSynthesis'in window)tts={speak:t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u);return Promise.resolve()},stop:()=>speechSynthesis.cancel()};
