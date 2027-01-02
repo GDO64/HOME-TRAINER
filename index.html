@@ -43,7 +43,7 @@ svg.gr{display:block;width:100%}.gr text{font:600 16px Roboto,system-ui,sans-ser
 .gr .ar{fill-opacity:.16;stroke:none}.gr .d1{fill:#ff7a3d;fill-opacity:.75}.gr .d2{fill:#3f97ff;fill-opacity:.75}.gr .now{stroke:#fff;stroke-width:2;stroke-opacity:.55}
 .gr .tg{fill:#fff}.gr .veil{fill:#0b2226;fill-opacity:.45}.gr .win{fill:none;stroke:#fff;stroke-width:2.5}
 </style>
-<nav id="tabs" role="tablist"><button role="tab" data-t="seance" aria-selected="true">Séance</button><button role="tab" data-t="plan" aria-selected="false">Plan</button><button role="tab" data-t="suivi" aria-selected="false">Suivi</button><button role="tab" data-t="rep" aria-selected="false">Repères</button><button id="bset">Réglages</button></nav>
+<nav id="tabs" role="tablist"><button role="tab" data-t="prog" aria-selected="false">Programmes</button><button role="tab" data-t="seance" aria-selected="true">Séance</button><button role="tab" data-t="plan" aria-selected="false">Plan</button><button role="tab" data-t="suivi" aria-selected="false">Suivi</button><button role="tab" data-t="rep" aria-selected="false">Repères</button><button id="bset">Réglages</button></nav>
 <style>
 #hero{background:var(--hero);color:#eef8f6;padding-bottom:0}
 #hero h1{font-size:clamp(34px,5vw,50px)}
@@ -54,7 +54,7 @@ svg.gr{display:block;width:100%}.gr text{font:600 16px Roboto,system-ui,sans-ser
 <header id="hero" class="band" data-v="seance"><div class="in">
 <p id="hwhen" style="margin-top:0">Home-trainer après 50 ans, plan hiver sur 6 semaines</p>
 <div class="top"><div><h1 id="htitle">Votre prochaine séance</h1><p id="hinfo"></p></div>
-<div class="row" style="margin-bottom:18px"><button class="go" id="hgo" style="font-size:21px;min-height:60px;padding-inline:30px">Commencer</button></div></div>
+<div class="row" style="margin-bottom:18px"><button id="hch">Changer de programme</button><button class="go" id="hgo" style="font-size:21px;min-height:60px;padding-inline:30px">Commencer</button></div></div>
 <div id="hprof" class="prof" role="img" aria-label="Profil d'intensité de la séance"></div>
 </div></header>
 
@@ -71,6 +71,20 @@ svg.gr{display:block;width:100%}.gr text{font:600 16px Roboto,system-ui,sans-ser
 @media(max-width:800px){#plan .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main>
+<style>
+#prog .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}@media(max-width:760px){#prog .pg{grid-template-columns:1fr}}
+#prog article{background:var(--soft);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}#prog article.on{outline:4px solid var(--hot)}
+#prog h3{font-size:32px}#prog p{margin:0}
+.pw{display:flex;align-items:flex-end;gap:8px;height:120px}.pw div{flex:1;display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden}.pw i{display:block}
+#prog .row{margin-top:auto;padding-top:6px}#prog details ul{padding-left:20px;margin:0}#prog details li{margin:.4em 0;font-size:16px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section id="prog" class="band" data-v="prog"><div class="in">
+<h2>Quel est votre objectif ?</h2>
+<p>Quatre programmes de 6 semaines, trois séances de vélo par semaine et deux renforcements. Vous pouvez en changer à tout moment : chacun garde sa progression.</p>
+<p class="leg"><span><i style="background:var(--z1)"></i>Récupération</span><span><i style="background:var(--z2)"></i>Endurance</span><span><i style="background:var(--z3)"></i>Soutenu</span><span><i style="background:var(--z4)"></i>Intense</span><span>Une barre par semaine</span></p>
+<div class="pg" id="pcards"></div>
+</div></section>
 <style>
 #cap .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:18px 0;border-block:1.5px solid var(--line)}
 #cap .g3 div{padding:12px 0}#cap .g3 strong{display:block;font:700 clamp(38px,6vw,64px)/1 var(--h);font-variant-numeric:tabular-nums}
@@ -93,7 +107,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <details><summary>Diagnostic Bluetooth</summary><pre id="diag"></pre><button id="bdiag">Copier le diagnostic</button></details>
 </div></section>
 <section id="plan" class="band" data-v="plan"><div class="in">
-<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Le plan, semaine par semaine</h2></div>
+<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2 id="plt">Le plan, semaine par semaine</h2></div>
 <div id="weeks"></div>
 </div></section>
 
@@ -142,10 +156,14 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <li>Bloc de zone 4 non tenu : baissez de 5 W, sans attendre la fois suivante.</li>
 <li>Zone 2 vraiment facile. L'erreur classique est de rouler toujours un peu trop fort.</li>
 <li>Semaine 4 allégée : elle fait partie de la progression.</li></ul></div>
-<div><h3>Ce qui vient de l'article, ce qui est ajouté</h3>
-<p>De l'article : semaines, durées, blocs, zones, cadences et principe des deux renforcements hebdomadaires.</p>
-<p>Ajouté pour rendre les séances exécutables : la répartition exacte à l'intérieur de chaque durée (10 min d'échauffement, 8 min de retour au calme, reste en zone 2), le détail du circuit de renforcement et le rappel de boire toutes les 15 min.</p></div>
-<div><h3>Sources</h3><ul>
+<div><h3>Ce qui vient des sources, ce qui est ajouté</h3>
+<p>Remise en forme : semaines, durées, blocs, zones et cadences viennent de l'article CycloPro. Pour les trois autres programmes, le type d'effort et la structure viennent des sources citées sur la page Programmes ; la progression sur 6 semaines est une adaptation.</p>
+<p>Ajouté partout : 10 min d'échauffement, 8 min de retour au calme, le reste en zone 2, le circuit de renforcement et le rappel de boire toutes les 15 min.</p>
+<p>Aucun de ces programmes n'a été écrit ni validé par un médecin.</p></div>
+<div><h3>Cadre médical</h3><ul>
+<li><a href="https://ffvelo.fr/wp-content/uploads/2023/10/facteurs-de-risques-et-pathologies-cardiaques.pdf">Commission santé, Fédération française de cyclotourisme</a> : après 60 ans, activité intensive possible avec un avis cardiologique.</li>
+<li><a href="https://www.provincedeliege.be/sites/default/files/media/82/60%20ans%20quelques%20rappels...pdf">Dr Michotte, médecine du sport, Liège</a> : endurance entre 50 et 60 % de l'écart entre pouls de repos et pouls maximal, bilan avec épreuve d'effort.</li></ul></div>
+<div><h3>Autres sources</h3><ul>
 <li><a href="https://cyclo-pro.fr/blogs/news/home-trainer-apres-50-ans-plan-entrainement-hiver-6-semaines">Plan CycloPro</a> : blog d'un vendeur d'équipement cycliste, sans qualification d'entraîneur indiquée.</li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/11153730/">Tanaka 2001</a> : fréquence maximale estimée = 208 − 0,7 × âge. Erreur type d'environ 10 battements par minute.</li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7539760">Generation 100, BMJ 2020</a> : étude dont s'inspirent les blocs 4 × 4 min. Elle n'a pas montré de baisse de mortalité face au groupe témoin.</li>
@@ -163,6 +181,11 @@ dialog .prof{height:110px}
 <dialog id="dses" aria-labelledby="dt"><div class="p">
 <h2 id="dt"></h2><p id="dw" style="margin:0"></p><div id="dp" class="prof"></div><ul id="sl"></ul>
 <div class="row"><button class="go" id="dgo">Lancer la séance</button><button id="dman">Déjà faite, la noter</button><button id="dx">Fermer</button></div></div></dialog>
+
+<dialog id="dmed" aria-labelledby="mt"><div class="p"><h2 id="mt"></h2>
+<p>Ce programme comporte des efforts intenses. Après 60 ans, la commission santé de la Fédération française de cyclotourisme les réserve aux personnes ayant un avis cardiologique. Le Dr Michotte, médecin du sport, recommande une épreuve d'effort.</p>
+<p>Il suppose aussi d'avoir terminé la remise en forme, ou de rouler déjà régulièrement.</p>
+<div class="row"><button class="go" id="mok">J'en ai tenu compte, choisir</button><button id="mno">Pas maintenant</button></div></div></dialog>
 
 <dialog id="dset" aria-labelledby="st"><form id="fset"><h2 id="st">Réglages</h2>
 <div class="f2"><label>Âge<input id="age" type="number" min="18" max="99" inputmode="numeric" required></label>
@@ -216,14 +239,31 @@ dialog .prof{height:110px}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const Z={1:{n:'Récupération',lo:50,hi:65,r:'9 à 10',t:'Parler sans effort'},2:{n:'Endurance',lo:65,hi:75,r:'11 à 12',t:'Conversation possible'},3:{n:'Tempo',lo:75,hi:85,r:'13 à 14',t:'Phrases courtes'},4:{n:'Intervalles',lo:85,hi:92,r:'15 à 17',t:'Quelques mots'}};
-const N={e:'Endurance',l:'Endurance longue',c:'Cadence',t:'Tempo',i:'Intervalles',r:'Renforcement'};
-const PLAN=[[['e',40],['c',40],['e',50]],[['e',45],['c',45],['l',60]],[['e',50],['t',45],['l',70]],[['e',40],['c',40]],[['e',50],['i',50],['l',80]],[['e',55],['i',50],['l',90]]];
-const TH=['Installer l\'habitude','Allonger un peu','Premier tempo','Semaine allégée','Premiers intervalles','La plus grosse semaine'];
+const N={e:'Endurance',l:'Endurance longue',c:'Cadence',t:'Tempo',i:'Intervalles',r:'Renforcement',p:'Blocs soutenus',v:'Intervalles',m:'Montées longues',o:'Changements de pente'};
+// séance = [type, minutes] ou [type, minutes, répétitions, minutes par bloc, récupération]
+const LIGHT='Semaine allégée';
+const PR={
+forme:{n:'Remise en forme',o:'Reprendre le vélo après une longue pause et retrouver du souffle.',f:'Le point de départ conseillé. Les semaines 5 et 6 contiennent une séance intense : avis cardiologique conseillé avant.',
+ w:[[['e',40],['c',40],['e',50]],[['e',45],['c',45],['l',60]],[['e',50],['t',45],['l',70]],[['e',40],['c',40]],[['e',50],['i',50],['l',80]],[['e',55],['i',50],['l',90]]],
+ th:['Installer l\'habitude','Allonger un peu','Premier tempo',LIGHT,'Premiers intervalles','La plus grosse semaine'],
+ src:[['https://cyclo-pro.fr/blogs/news/home-trainer-apres-50-ans-plan-entrainement-hiver-6-semaines','Plan CycloPro','semaines, durées et blocs repris tels quels. Blog d\'un vendeur d\'équipement.']],ad:'La répartition à l\'intérieur de chaque séance est une adaptation.'},
+perte:{n:'Perte de poids',o:'Dépenser davantage chaque semaine, avec des séances longues et des blocs soutenus.',f:'À associer à l\'alimentation. Ne roulez pas le ventre vide sur les séances longues ou soutenues.',
+ w:[[['e',45],['p',50,2,8,4],['l',60]],[['e',50],['p',55,3,8,4],['l',70]],[['e',55],['p',60,3,10,4],['l',75]],[['e',45],['c',45],['e',50]],[['e',60],['p',65,3,12,4],['l',80]],[['e',60],['p',75,3,15,4],['l',90]]],
+ th:['Prendre le rythme','Troisième bloc','Blocs de 10 min',LIGHT,'Blocs de 12 min','La plus grosse semaine'],
+ src:[['https://www.cyclingweekly.com/fitness/ask-a-coach-whats-the-ideal-workout-for-losing-weight','Cycling Weekly, Alex Welburn','entraîneur et physiologiste. Blocs longs en zone 3, jusqu\'à 3 × 20 min ; déficit alimentaire modéré.'],['https://www.trainingpeaks.com/training-plans/cycling/indoor/tp-370565/spin-lift-12-week-intense-weight-loss-program-lthr-nutrition-support','Programme de Tammy Slauenwhite','entraîneuse, produit payant. Structure de 3 séances en intérieur et 2 renforcements.']],ad:'Durées et progression semaine par semaine : adaptation, avec des blocs plus courts que dans la source.'},
+vitesse:{n:'Vitesse',med:1,o:'Rouler plus vite en élevant la puissance que vous tenez quelques minutes.',f:'Une seule séance intense par semaine, suivie de deux séances faciles.',
+ w:[[['v',50,5,3,3],['c',40],['l',60]],[['v',50,4,4,3],['c',45],['l',65]],[['v',55,5,4,3],['c',45],['l',70]],[['e',40],['c',40],['e',50]],[['v',55,4,5,4],['c',45],['l',75]],[['v',60,5,5,4],['c',45],['l',75]]],
+ th:['Blocs de 3 min','Blocs de 4 min','Un bloc de plus',LIGHT,'Blocs de 5 min','Cinq blocs de 5 min'],
+ src:[['https://trainright.com/fitness-gains-after-50-60/','Centre de Chris Carmichael','pour les plus de 50 et 60 ans, vend du coaching. Intervalles de 3 à 6 min, 2 à 3 jours entre deux séances dures.'],['https://www.britishcycling.org.uk/knowledge/skills/article/izn20191023-Intermediate-What-is-the-British-Cycling-8-week-Indoor-Time-Efficient-Training-Plan--0','Fédération britannique de cyclisme','trois séances par semaine en intérieur, dont une longue.']],ad:'Progression et intensité : adaptation, volontairement moins dure que la source, qui demande un effort presque maximal.'},
+montagne:{n:'Montagne',med:1,o:'Tenir un effort long et régulier, comme dans un col, à cadence plus basse.',f:'À éviter si vos genoux sont sensibles.',
+ w:[[['e',45],['c',40],['m',60,3,6,4]],[['e',50],['e',45],['m',70,3,8,4]],[['o',50,2,3,6],['e',45],['m',75,3,10,5]],[['e',40],['c',40],['e',50]],[['o',50,2,4,6],['e',45],['m',80,3,12,5]],[['o',60,2,5,6],['e',45],['m',90,3,15,5]]],
+ th:['Premières montées','Montées de 8 min','Changements de pente',LIGHT,'Montées de 12 min','Trois cols de 15 min'],
+ src:[['https://www.bikeradar.com/advice/fitness-and-training/cycling-pluss-trio-of-riders-get-serious-with-their-hill-climb-training','BikeRadar, Matt Rowe','entraîneur, article sponsorisé par Zwift. 3 × 15 min à 75 tr/min et alternance d\'allures.'],['https://www.tour-magazin.de/fr/formation/entrainement-a-la-montagne-sur-velo-de-course-le-plan-d-entrainement-pour-votre-prochain-sommet/','Magazine Tour','en français. Longs intervalles juste sous le seuil, une fois les bases posées.']],ad:'Progression vers les 3 × 15 min : adaptation. Le KICKR règle des watts, il ne simule pas la pente.'}};
 const DAYS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
 const RPE={6:'aucun effort',7:'extrêmement léger',8:'',9:'très léger',10:'',11:'léger',12:'',13:'un peu dur',14:'',15:'dur',16:'',17:'très dur',18:'',19:'extrêmement dur',20:'maximal'};
 // segment : [nom, zone, secondes, cadence, consigne]
-const seg=(n,z,m,c,q)=>({n,z,s:Math.round(m*60),c,q});
-function build(k,d){
+const seg=(n,z,m,c,q,v)=>({n,z,s:Math.round(m*60),c,q,v});
+function build(k,d,n,bm,rm){
  if(k==='r'){const E=[['Chaise contre un mur','Dos plaqué, cuisses vers l\'horizontale sans douleur aux genoux.'],['Montées de marche','Changez de jambe à mi-temps. Appui stable à portée de main.'],['Fentes','Pas modéré, buste droit, jambes alternées.'],['Gainage','Avant-bras au sol, dos plat. Sur les genoux si besoin.'],['Pompes sur plan de travail','Corps aligné, mains plus larges que les épaules.']],o=[seg('Échauffement',1,2,'','Marche sur place, cercles de bras et de hanches.')];
   for(let t=1;t<4;t++)E.forEach(e=>{o.push(seg(e[0],3,2/3,'',e[1]+' Respirez sans bloquer.'));o.push(seg('Repos',1,1/3,'','Soufflez, installez l\'exercice suivant.'))});
   o.push(seg('Équilibre et étirements',1,3,'','Tenez sur un pied, près d\'un appui, puis étirez cuisses et mollets.'));return o}
@@ -231,11 +271,20 @@ function build(k,d){
  const B=(m,q)=>seg('Endurance',2,m,'80 à 90',q||'Allure régulière. Vous devez pouvoir parler.');
  if(k==='e'||k==='l'){const o=[W];let r=d-18;const n=Math.max(1,Math.round(r/15)),b=Math.floor(r/n);for(let i=0;i<n;i++){const m=i<n-1?b:r-b*(n-1);o.push(B(m,i%2?'Changez la position des mains, relâchez les épaules.':0))}o.push(C);return o}
  if(k==='c'){const r=d-36,a=Math.floor(r/2),o=[W,B(a)];for(let i=1;i<7;i++)o.push(seg('Vélocité '+i+' sur 6',2,1,'100 ou plus','Tournez vite sans rebondir sur la selle, résistance légère.'),seg('Souple',2,2,'80 à 90','Relâchez, gardez les jambes en mouvement.'));o.push(B(r-a),C);return o}
+ if('pvmo'.includes(k)){const len=k==='o'?bm*3:bm,rest=d-18-n*len-(n-1)*rm,pre=Math.min(k==='m'?10:3,rest),o=[W];if(pre>0)o.push(B(pre));
+  for(let i=1;i<=n;i++){const a=' '+i+' sur '+n;
+   if(k==='p')o.push(seg('Bloc soutenu'+a,3,bm,'80 à 90','Régulier du début à la fin. Phrases courtes seulement.'));
+   if(k==='v')o.push(seg('Intervalle'+a,4,bm,'85 à 95','Montez en 1 min, puis tenez. Finissez en pouvant en refaire un.'));
+   if(k==='m')o.push(seg('Montée'+a,3,bm,'70 à 80','Assis, buste calme, effort régulier. Douleur au genou : accélérez la cadence ou arrêtez.'));
+   if(k==='o')for(let j=0;j<bm;j++)o.push(seg('Pente raide, montée'+a,4,1,'70 à 80','Tenez la cadence pendant une minute.',1),seg('Pente régulière, montée'+a,3,2,'70 à 80','Relâchez à peine, le souffle se stabilise.',1));
+   if(i<n)o.push(seg('Récupération',1,rm,'libre','Pédalage souple, respiration ample.'))}
+  if(rest-pre>0)o.push(B(rest-pre));o.push(C);return o}
  if(k==='t'){const o=[W,B(d-44)];for(let i=1;i<4;i++){o.push(seg('Tempo '+i+' sur 3',3,6,'80 à 90','Soutenu mais contrôlé. Phrases courtes seulement.'));if(i<3)o.push(seg('Très facile',1,4,'libre','Récupérez vraiment avant le bloc suivant.'))}o.push(C);return o}
  const o=[W,B(3)];for(let i=1;i<5;i++){o.push(seg('Intervalle '+i+' sur 4',4,4,'80 à 90','Montez en 1 min, puis tenez. Finissez en pouvant en refaire un.'));if(i<4)o.push(seg('Récupération',1,3,'libre','Pédalage souple, respiration ample.'))}o.push(seg('Décompression',1,d-46,'libre','Continuez à tourner les jambes, sans résistance.'),C);return o}
-const S={};PLAN.forEach((w,i)=>{w.forEach((x,j)=>{const id='s'+(i+1)+'-'+(j+1);S[id]={id,w:i,j,k:x[0],d:x[1]}});for(const j of[1,2]){const id='s'+(i+1)+'-r'+j;S[id]={id,w:i,r:j,k:'r',d:20}}});
-Object.values(S).forEach(s=>s.g=build(s.k,s.d));
-const RIDES=Object.values(S).filter(s=>s.k!=='r');
+const S={},PX={forme:'',perte:'p-',vitesse:'v-',montagne:'m-'};
+for(const p in PR)PR[p].w.forEach((w,i)=>{const a=PX[p]+'s'+(i+1);w.forEach((x,j)=>{S[a+'-'+(j+1)]={id:a+'-'+(j+1),p,w:i,j,k:x[0],d:x[1],a:x.slice(2)}});for(const j of[1,2])S[a+'-r'+j]={id:a+'-r'+j,p,w:i,r:j,k:'r',d:20,a:[]}});
+Object.values(S).forEach(s=>s.g=build(s.k,s.d,...s.a));
+const RID=p=>Object.values(S).filter(s=>s.p===p&&s.k!=='r');
 
 /* état et sauvegarde */
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -244,13 +293,17 @@ const mon=d=>add(d,-((d.getDay()+6)%7));
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('ht6-'+k));v===null?localStorage.removeItem('ht6-'+k):localStorage.setItem('ht6-'+k,JSON.stringify(v))}catch(e){return null}};
 const DEF={kind:'set',age:60,hrm:null,start:'2027-01-04',days:[1,3,5],beta:false,shift:[0,0,0,0,0,0]};
 let docs=LS('docs')||{};
-const st=()=>({...DEF,...(docs.reglages||{})});
+const nmon=()=>{const d=pd(iso(new Date()));return iso(d.getDay()===1?d:add(mon(d),7))};
+const cal=(t,p)=>t.prg&&t.prg[p]||(p==='forme'?{start:t.start,shift:t.shift}:{start:nmon(),shift:DEF.shift});
+const st=()=>{const t={...DEF,...(docs.reglages||{})};t.p=PR[t.prog]?t.prog:'forme';return{...t,...cal(t,t.p)}};
+// enregistre les réglages ; le calendrier (départ, décalages) reste propre à chaque programme
+const sset=o=>{const r={...DEF,...(docs.reglages||{}),...o},p=PR[r.prog]?r.prog:'forme';if(o.start||o.shift){const c=cal(r,p);r.prg={...(r.prg||{}),[p]:{start:o.start||c.start,shift:o.shift||c.shift}}}save('reglages',r)};
 const persist=()=>LS('docs',docs);
 function save(id,v){if(v)docs[id]=v;else delete docs[id];persist();render()}
 const logs=()=>Object.entries(docs).filter(([i,v])=>v.kind==='log').map(([i,v])=>({id:i,...v}));
 const doneOf=id=>logs().find(l=>l.s===id&&!l.old);
-const nextS=()=>RIDES.find(s=>!doneOf(s.id));
-const date=s=>add(mon(pd(st().start)),7*s.w+(st().shift[s.w]||0)+(s.k==='r'?0:st().days[s.j]));
+const nextS=()=>RID(st().p).find(s=>!doneOf(s.id));
+const date=s=>{const t=st(),c=cal(t,s.p);return add(mon(pd(c.start)),7*s.w+(c.shift[s.w]||0)+(s.k==='r'?0:t.days[s.j]))};
 const fd=(d,o)=>d.toLocaleDateString('fr-FR',o||{weekday:'long',day:'numeric',month:'long'});
 const hm=()=>st().hrm||Math.round(208-.7*st().age);
 const bpm=z=>Math.round(hm()*Z[z].lo/100)+' à '+Math.round(hm()*Z[z].hi/100);
@@ -259,23 +312,36 @@ const prof=g=>g.map(x=>`<i style="flex:${x.s} 1 0;height:${[0,28,50,74,100][x.z]
 
 const mtx=m=>{if(!m)return'';const p=[];for(const z of[1,2,3,4])if(m[z]&&(m[z].w!=null||m[z].hr!=null))p.push('zone '+z+' : '+[m[z].w!=null?esc(m[z].w)+' W':'',m[z].hr!=null?esc(m[z].hr)+' bpm':''].filter(Boolean).join(' à '));if(m.max)p.push('pouls max '+esc(m.max));const a=adhT(m.adh);return(a?'<br><strong>'+esc(a)+'</strong>':'')+(p.length?'<br><span class="mute">Mesuré, '+p.join(' ; ')+'</span>':'')};
 function render(){
- const n=nextS(),t=st();
+ const n=nextS(),t=st(),G=PR[t.p],PLAN=G.w,TH=G.th,RIDES=RID(t.p);cards(t);$('plt').textContent=G.n+', semaine par semaine';
  $('hgo').hidden=!n;
- if(n){const late=(pd(iso(new Date()))-date(n))/864e5;$('hwhen').textContent='Semaine '+(n.w+1)+' sur 6, prévue '+fd(date(n))+(late>7?' (plus d\'une semaine de retard : envisagez de refaire la semaine précédente)':'');$('htitle').textContent=ttl(n);$('hinfo').textContent={e:'Zone 2 à 80-90 tours par minute, vous pouvez parler tout du long.',l:'La séance longue de la semaine, en zone 2 du début à la fin.',c:'Six accélérations de 1 min à 100 tours par minute ou plus.',t:'Trois blocs de 6 min en zone 3, séparés par 4 min faciles.',i:'Quatre blocs de 4 min en zone 4, séparés par 3 min faciles.'}[n.k];$('hprof').innerHTML=prof(n.g)}
- else{$('hwhen').textContent='Six semaines bouclées';$('htitle').textContent='Plan terminé';$('hinfo').textContent='Retrouvez vos séances dans le journal.';$('hprof').innerHTML=RIDES.map(s=>`<i style="flex:1;height:${s.d}%;background:var(--z2)"></i>`).join('')}
- $('weeks').innerHTML=PLAN.map((w,i)=>{const a=add(mon(pd(t.start)),7*i+(t.shift[i]||0)),ss=Object.values(S).filter(s=>s.w===i);
+ if(n){const late=(pd(iso(new Date()))-date(n))/864e5;$('hwhen').textContent=G.n+', semaine '+(n.w+1)+' sur 6, prévue '+fd(date(n))+(late>7?' (plus d\'une semaine de retard : envisagez de refaire la semaine précédente)':'');$('htitle').textContent=ttl(n);$('hinfo').textContent={e:'Zone 2 à 80-90 tours par minute, vous pouvez parler tout du long.',l:'La séance longue de la semaine, en zone 2 du début à la fin.',c:'Six accélérations de 1 min à 100 tours par minute ou plus.',t:'Trois blocs de 6 min en zone 3, séparés par 4 min faciles.',i:'Quatre blocs de 4 min en zone 4, séparés par 3 min faciles.',p:n.a[0]+' blocs de '+n.a[1]+' min en zone 3, séparés par '+n.a[2]+' min faciles.',v:n.a[0]+' blocs de '+n.a[1]+' min en zone 4, séparés par '+n.a[2]+' min faciles.',m:n.a[0]+' montées de '+n.a[1]+' min en zone 3, à 70-80 tours par minute.',o:n.a[0]+' montées de '+n.a[1]*3+' min, qui alternent 1 min raide et 2 min régulières.'}[n.k];$('hprof').innerHTML=prof(n.g)}
+ else{$('hwhen').textContent=G.n+', six semaines bouclées';$('htitle').textContent='Programme terminé';$('hinfo').textContent='Retrouvez vos séances dans le suivi, ou choisissez un nouvel objectif.';$('hprof').innerHTML=RIDES.map(s=>`<i style="flex:1;height:${s.d}%;background:var(--z2)"></i>`).join('')}
+ $('weeks').innerHTML=PLAN.map((w,i)=>{const a=add(mon(pd(t.start)),7*i+(t.shift[i]||0)),ss=Object.values(S).filter(s=>s.p===t.p&&s.w===i);
   return `<div class="wk"><div class="wh"><h3>Semaine ${i+1} : ${TH[i]}</h3><span class="mute">du ${fd(a,{day:'numeric',month:'short'})} au ${fd(add(a,6),{day:'numeric',month:'short'})}, ${w.reduce((x,y)=>x+y[1],0)} min de vélo</span></div><div class="g">`+
   ss.filter(s=>s.k!=='r').map(s=>`<button class="s ${doneOf(s.id)?'done':n&&n.id===s.id?'next':''}" data-s="${s.id}"><b>${N[s.k]}</b><span>${s.d} min</span><small>${doneOf(s.id)?'Faite':fd(date(s),{weekday:'short',day:'numeric',month:'short'})}</small><span class="prof">${prof(s.g)}</span></button>`).join('')+
-  `<div style="display:grid;gap:12px">`+[1,2].map(j=>{const id='s'+(i+1)+'-r'+j;return `<button class="s ${doneOf(id)?'done':''}" style="min-height:0;padding-bottom:12px" data-s="${id}"><b>Renforcement ${j}</b><small>${doneOf(id)?'Fait':'20 min, hors vélo'}</small></button>`}).join('')+`</div></div>`+
+  `<div style="display:grid;gap:12px">`+[1,2].map(j=>{const id=PX[t.p]+'s'+(i+1)+'-r'+j;return `<button class="s ${doneOf(id)?'done':''}" style="min-height:0;padding-bottom:12px" data-s="${id}"><b>Renforcement ${j}</b><small>${doneOf(id)?'Fait':'20 min, hors vélo'}</small></button>`}).join('')+`</div></div>`+
   (ss.some(s=>doneOf(s.id))?`<p style="margin-bottom:0"><button data-redo="${i}">Refaire cette semaine</button></p>`:'')+`</div>`}).join('');
  $('zsrc').textContent=t.beta?'Guidage au ressenti seulement, comme indiqué dans vos réglages.':'Calculées sur une fréquence maximale '+(t.hrm?'mesurée':'estimée')+' de '+hm()+' battements par minute'+(t.hrm?'.':' ('+t.age+' ans). L\'écart individuel atteint couramment 10 battements ou plus.');
  $('zt').innerHTML=[1,2,3,4].map(z=>`<div style="background:var(--z${z})">Zone ${z}, ${Z[z].n.toLowerCase()}<strong>${t.beta?'Borg '+Z[z].r:bpm(z)}</strong>${t.beta?'':'Borg '+Z[z].r+' sur 20<br>'}${Z[z].t}</div>`).join('');
- const L=logs(),R=L.filter(l=>S[l.s]&&S[l.s].k!=='r'),act=R.filter(l=>!l.old);
- $('tot').textContent=act.length+' séance'+(act.length>1?'s':'')+' de vélo sur 17, '+act.reduce((a,l)=>a+l.min,0)+' min sur 900.';
- $('bars').innerHTML=PLAN.map((w,i)=>{const p=w.reduce((x,y)=>x+y[1],0),d=act.filter(l=>S[l.s].w===i).reduce((a,l)=>a+l.min,0);return `<div class="b"><span>Semaine ${i+1}</span><div style="width:${p/1.95}%" class="t"><i style="width:${Math.min(100,d/p*100)}%"></i></div><span>${d} / ${p} min</span></div>`}).join('');
+ const L=logs(),R=L.filter(l=>S[l.s]&&S[l.s].p===t.p&&S[l.s].k!=='r'),act=R.filter(l=>!l.old);
+ $('tot').textContent=act.length+' séance'+(act.length>1?'s':'')+' de vélo sur '+RIDES.length+', '+act.reduce((a,l)=>a+l.min,0)+' min sur '+RIDES.reduce((a,s)=>a+s.d,0)+', programme '+G.n.toLowerCase()+'.';
+ $('bars').innerHTML=PLAN.map((w,i)=>{const p=w.reduce((x,y)=>x+y[1],0),d=act.filter(l=>S[l.s].w===i).reduce((a,l)=>a+l.min,0);return `<div class="b"><span>Semaine ${i+1}</span><div style="width:${p/2.3}%" class="t"><i style="width:${Math.min(100,d/p*100)}%"></i></div><span>${d} / ${p} min</span></div>`}).join('');
  L.sort((a,b)=>b.at<a.at?-1:1);
- $('log').innerHTML=L.length?L.map(l=>`<li><span><strong>${esc(S[l.s]?N[S[l.s].k]+', semaine '+(S[l.s].w+1):l.s)}</strong>${l.old?' (refaite ensuite)':''}<br><span class="mute">${esc(fd(pd(l.date)))}, ${esc(l.min)} min${l.rpe?', Borg '+esc(l.rpe):''}${l.hr?', '+esc(l.hr)+' bpm':''}</span>${mtx(l.mes)}${l.note?'<br>'+esc(l.note):''}</span><span class="row" style="flex:none">${l.mes&&l.mes.tr?`<button data-g="${esc(l.id)}">Graphique</button>`:''}<button data-l="${esc(l.id)}">Modifier</button></span></li>`).join(''):'<li>Aucune séance enregistrée. La première s\'ajoutera ici à la fin du minuteur.</li>';
+ $('log').innerHTML=L.length?L.map(l=>`<li><span><strong>${esc(S[l.s]?N[S[l.s].k]+', semaine '+(S[l.s].w+1)+', '+PR[S[l.s].p].n.toLowerCase():l.s)}</strong>${l.old?' (refaite ensuite)':''}<br><span class="mute">${esc(fd(pd(l.date)))}, ${esc(l.min)} min${l.rpe?', Borg '+esc(l.rpe):''}${l.hr?', '+esc(l.hr)+' bpm':''}</span>${mtx(l.mes)}${l.note?'<br>'+esc(l.note):''}</span><span class="row" style="flex:none">${l.mes&&l.mes.tr?`<button data-g="${esc(l.id)}">Graphique</button>`:''}<button data-l="${esc(l.id)}">Modifier</button></span></li>`).join(''):'<li>Aucune séance enregistrée. La première s\'ajoutera ici à la fin du minuteur.</li>';
  $('csv').hidden=!L.length}
+
+/* choix du programme */
+function cards(t){$('pcards').innerHTML=Object.entries(PR).map(([p,g])=>{const R=RID(p),dn=R.filter(s=>doneOf(s.id)).length,on=docs.reglages&&docs.reglages.prog&&t.p===p,wk=g.w.map((w,i)=>{const z=[0,0,0,0,0];R.filter(s=>s.w===i).forEach(s=>s.g.forEach(x=>z[x.z]+=x.s/60));return z}),tot=wk.map(z=>z.reduce((a,b)=>a+b,0));
+ return `<article class="${on?'on':''}"><h3>${g.n}</h3><p>${g.o}</p><p class="mute">${g.f}</p><div class="pw" role="img" aria-label="Minutes par semaine et par intensité">${wk.map((z,i)=>`<div style="height:${tot[i]/2.25}%">${[1,2,3,4].map(k=>`<i style="height:${z[k]/tot[i]*100}%;background:var(--z${k})"></i>`).join('')}</div>`).join('')}</div>
+ <p>De ${Math.min(...tot)} à ${Math.max(...tot)} min de vélo par semaine.${g.med?' <strong>Avis cardiologique conseillé avant de commencer.</strong>':''}</p>
+ <details><summary>Sources et adaptations</summary><ul>${g.src.map(s=>`<li><a href="${s[0]}">${s[1]}</a> : ${s[2]}</li>`).join('')}<li>${g.ad}</li></ul></details>
+ <div class="row"><button class="${on?'':'go'}" data-p="${p}">${on?'Voir la prochaine séance':dn?'Reprendre ce programme':'Choisir ce programme'}</button>${dn?`<button data-z="${p}">Recommencer à zéro</button><span class="mute">${dn} séance${dn>1?'s':''} sur ${R.length}</span>`:''}</div></article>`}).join('')}
+let want=null;
+const choose=p=>{const t=st();sset({prog:p});if(!(t.prg&&t.prg[p])&&p!=='forme')sset({start:nmon()});tab('seance')};
+$('pcards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p,z=b.dataset.z;
+ if(z){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer';return}logs().filter(l=>S[l.s]&&S[l.s].p===z&&!l.old).forEach(({id,...l})=>save(id,{...l,old:true}));const o={...(docs.reglages||DEF)};save('reglages',{...o,prg:{...(o.prg||{}),[z]:{start:nmon(),shift:DEF.shift}}});return}
+ if(PR[p].med&&!(docs.reglages&&docs.reglages.prog===p)){want=p;$('mt').textContent=PR[p].n+' : avant de commencer';$('dmed').showModal()}else choose(p)});
+$('mok').onclick=()=>{$('dmed').close();choose(want)};$('mno').onclick=()=>$('dmed').close();$('hch').onclick=()=>tab('prog');
 
 /* fenêtres */
 let sel=null;
@@ -296,12 +362,12 @@ $('dman').onclick=()=>{$('dses').close();const d=doneOf(sel.id);openL(sel.id,sel
 $('dgo').onclick=()=>{$('dses').close();startRun(sel.id)};$('hgo').onclick=()=>openS(nextS().id);
 for(const i of[0,1,2])$('d'+i).innerHTML=DAYS.map((d,k)=>`<option value="${k}">${d}</option>`).join('');
 $('bset').onclick=()=>{const t=st();$('age').value=docs.reglages?t.age:'';$('hrm').value=t.hrm||'';$('start').value=t.start;t.days.forEach((d,i)=>$('d'+i).value=d);$('beta').checked=t.beta;$('serr').textContent='';$('dset').showModal()};
-$('fset').addEventListener('submit',e=>{e.preventDefault();const d=[0,1,2].map(i=>+$('d'+i).value);if(!(d[0]<d[1]&&d[1]<d[2]))return $('serr').textContent='Choisissez trois jours différents, dans l\'ordre de la semaine.';const t=st(),ns=$('start').value;save('reglages',{...t,age:+$('age').value,hrm:+$('hrm').value||null,start:ns,shift:ns===t.start?t.shift:DEF.shift,days:d,beta:$('beta').checked});$('dset').close()});
+$('fset').addEventListener('submit',e=>{e.preventDefault();const d=[0,1,2].map(i=>+$('d'+i).value);if(!(d[0]<d[1]&&d[1]<d[2]))return $('serr').textContent='Choisissez trois jours différents, dans l\'ordre de la semaine.';const t=st(),ns=$('start').value;sset({age:+$('age').value,hrm:+$('hrm').value||null,start:ns,shift:ns===t.start?t.shift:DEF.shift,days:d,beta:$('beta').checked});$('dset').close()});
 $('weeks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)return openS(b.dataset.s);
  if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer : tout décaler d\'une semaine';return}
- const w=+b.dataset.redo,t=st();logs().filter(l=>S[l.s].w===w&&!l.old).forEach(({id,...l})=>save(id,{...l,old:true}));save('reglages',{...t,shift:t.shift.map((x,i)=>i>=w?x+7:x)})});
+ const w=+b.dataset.redo,t=st();logs().filter(l=>S[l.s]&&S[l.s].p===t.p&&S[l.s].w===w&&!l.old).forEach(({id,...l})=>save(id,{...l,old:true}));sset({shift:t.shift.map((x,i)=>i>=w?x+7:x)})});
 $('log').addEventListener('click',e=>{const i=e.target.dataset.l;if(i)openL(docs[i].s,0,i);const g=e.target.dataset.g;if(g){const l=docs[g];$('gt').textContent=ttl(S[l.s])+', '+fd(pd(l.date));$('ga').textContent=adhT(l.mes.adh);$('dgr').showModal();chart($('gsvg'),S[l.s],l.mes.tr,{})}});$('gx').onclick=()=>$('dgr').close();
-$('csv').onclick=async()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',t='Date;Semaine;Séance;Minutes;Borg;Pouls moyen;Pouls max;Watts moyens;Watts zone 2;Pouls zone 2;Puissance dans la cible (%);Cadence dans la cible (%);Pouls dans la cible (%);Notes\n'+logs().map(l=>[l.date,S[l.s].w+1,N[S[l.s].k],l.min,l.rpe||'',l.hr||'',l.mes?.max||'',l.mes?.all?.w??'',l.mes?.[2]?.w??'',l.mes?.[2]?.hr??'',l.mes?.adh?.w??'',l.mes?.adh?.c??'',l.mes?.adh?.h??'',q(l.note)].join(';')).join('\n');try{await navigator.clipboard.writeText(t);$('csv').textContent='Copié'}catch(e){$('csv').textContent='Copie refusée par le navigateur'}setTimeout(()=>$('csv').textContent='Copier le journal en tableau',2500)};
+$('csv').onclick=async()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',t='Date;Programme;Semaine;Séance;Minutes;Borg;Pouls moyen;Pouls max;Watts moyens;Watts zone 2;Pouls zone 2;Puissance dans la cible (%);Cadence dans la cible (%);Pouls dans la cible (%);Notes\n'+logs().filter(l=>S[l.s]).map(l=>[l.date,PR[S[l.s].p].n,S[l.s].w+1,N[S[l.s].k],l.min,l.rpe||'',l.hr||'',l.mes?.max||'',l.mes?.all?.w??'',l.mes?.[2]?.w??'',l.mes?.[2]?.hr??'',l.mes?.adh?.w??'',l.mes?.adh?.c??'',l.mes?.adh?.h??'',q(l.note)].join(';')).join('\n');try{await navigator.clipboard.writeText(t);$('csv').textContent='Copié'}catch(e){$('csv').textContent='Copie refusée par le navigateur'}setTimeout(()=>$('csv').textContent='Copier le journal en tableau',2500)};
 
 /* minuteur */
 let run=null,tm=null,ac=null,wl=null,tts=null,snd=LS('snd')??true,voi=LS('voi')??false,shown=-1;
@@ -332,7 +398,7 @@ const UN={w:'W',c:'tr/min',h:'bpm'},LAG={w:15,c:15,h:90},BIN=2;
 const cad=x=>{const m=x.c.match(/\d+/g);return m?[+m[0],m[1]?+m[1]:null]:null};
 // fourchette cible : puissance à ±10 % (8 W au minimum), cadence et pouls selon le bloc
 const ptol=t=>[t-Math.max(8,t*.1),t+Math.max(8,t*.1)];
-const band=(f,x,t)=>f==='w'?(t?ptol(t):null):f==='c'?cad(x):st().beta?null:[x.z>1?Math.round(hm()*Z[x.z].lo/100):null,Math.round(hm()*Z[x.z].hi/100)];
+const band=(f,x,t)=>f==='w'?(t?ptol(t):null):f==='c'?cad(x):st().beta?null:x.v?[Math.round(hm()*Z[3].lo/100),Math.round(hm()*Z[4].hi/100)]:[x.z>1?Math.round(hm()*Z[x.z].lo/100):null,Math.round(hm()*Z[x.z].hi/100)];
 const pos3=(v,b)=>!b?0:b[1]!=null&&v>b[1]?1:b[0]!=null&&v<b[0]?2:0;
 const segAt=(g,s)=>{let a=0;for(const x of g){if(s<a+x.s)return{x,a};a+=x.s}return null};
 const nz=v=>v==null||!isFinite(v)?null:+v;
@@ -425,7 +491,7 @@ function ctrl(){ // appelée chaque seconde
  if(!eng){okc=spin>60?okc+1:0;if(okc>=2){eng=true;low=0;setW(Math.min(zw(z),50))}return est()}
  low=spin<50?low+1:0;if(low>=3){okc=0;free();return est()}
  if(!t.beta&&h!=null){crit=h>hm()*.95?crit+1:0;if(crit>=10){crit=0;held=true;emsg='Pouls très élevé : résistance relâchée, récupérez';free();return est()}
-  const hi=Math.round(hm()*Z[z].hi/100);hot=E.hr&&h>hi&&el>(z>2?15:60)?hot+1:0;if(hot>=20){hot=0;run.off=run.off||{};if(zw(z)>30)run.off[z]=(run.off[z]||0)+5}}
+  const hi=Math.round(hm()*Z[a.x.v?4:z].hi/100);hot=E.hr&&h>hi&&el>(z>2?15:60)?hot+1:0;if(hot>=20){hot=0;run.off=run.off||{};if(zw(z)>30)run.off[z]=(run.off[z]||0)+5}}
  const g=zw(z);setW(cur==null?Math.min(g,50):g>cur?Math.min(g,cur+10):g);est()}
 const esave=()=>LS('erg',E);
 function eshow(){$('eon').checked=E.on;$('ehr').checked=E.hr;[1,2,3,4].forEach(z=>$('e'+z).value=E.w[z]);$('emax').value=E.max}
@@ -487,7 +553,7 @@ else if(d0&&d0.ed&&S[d0.ed.s])openL(d0.ed.s,0,d0.ed.id,d0.v);
 showD();setInterval(live,500);
 $('tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
 function tab(t){document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==t);document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));scrollTo(0,0)}
-tab('seance');
+tab(run||docs.reglages&&docs.reglages.prog?'seance':'prog');
 const zoom=d=>{spi=Math.max(0,Math.min(SP.length-1,spi+d));LS('span',spi);graph(true)};$('pz0').onclick=()=>zoom(1);$('pz1').onclick=()=>zoom(-1);
 // toucher une courbe l'agrandit, la toucher à nouveau rétablit les trois
 $('psvg').onclick=e=>{const R=$('psvg').getBoundingClientRect(),H=R.height-24,y=(e.clientY-R.top)/H;let a=0,k='h';for(const f of['w','c','h']){a+=foc?(foc===f?.56:.22):1/3;if(y<a){k=f;break}}foc=foc===k?null:k;LS('foc',foc);graph(true)};
