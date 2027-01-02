@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Roboto,system-
 h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0;text-wrap:balance}h2{font-size:38px}h3{font-size:25px}p{margin:.5em 0;max-width:68ch}
 .band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
 button,input,select,textarea{font:inherit;font-size:17px;min-height:48px;border-radius:6px}
-button{border:1.5px solid currentColor;background:none;color:inherit;padding:8px 18px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35}button{border:1.5px solid currentColor;background:none;color:inherit;padding:8px 18px;font-weight:600;cursor:pointer}
 .go{background:var(--hot);border-color:var(--hot);color:#1d0a04}
 input,select,textarea{width:100%;padding:8px 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=checkbox]{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--hot);flex:none}
@@ -37,8 +37,11 @@ a{color:inherit}
 #tabs button[aria-selected=true]{border-color:var(--hot)}#tabs #bset{margin-left:auto;font-weight:400}
 :root{--up:light-dark(#c2410c,#ff9a6b);--down:light-dark(#1560bd,#7db8ff);--bande:light-dark(#b5dcd7,#245754)}
 .leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:0;max-width:none}.up{color:var(--up)}.down{color:var(--down)}
-svg.gr{display:block;width:100%}.gr text{font:14px Roboto,system-ui,sans-serif;fill:var(--mute)}.gr .nm{font-weight:600;fill:var(--ink)}
-.gr .bd{fill:var(--bande)}.gr .ax{stroke:var(--line)}.gr path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.gr .p0{stroke:var(--ink)}.gr .p1{stroke:var(--up)}.gr .p2{stroke:var(--down)}.gr .now{stroke:var(--hot);stroke-width:2}
+.gp{background:#0b2226;color:#e8f3f2;border-radius:10px;padding:12px 14px}.gp .up{color:#ff8a50}.gp .down{color:#62adff}
+svg.gr{display:block;width:100%}.gr text{font:600 16px Roboto,system-ui,sans-serif;fill:#9fb9ba}.gr .ax{stroke:#24434a}
+.gr .bd{fill:#fff;fill-opacity:.17}.gr .be{stroke:#fff;stroke-opacity:.6;stroke-width:1.5;stroke-dasharray:5 4;fill:none}.gr .cv{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.gr.mini .cv{stroke-width:2}
+.gr .ar{fill-opacity:.16;stroke:none}.gr .d1{fill:#ff7a3d;fill-opacity:.75}.gr .d2{fill:#3f97ff;fill-opacity:.75}.gr .now{stroke:#fff;stroke-width:2;stroke-opacity:.55}
+.gr .tg{fill:#fff}.gr .veil{fill:#0b2226;fill-opacity:.45}.gr .win{fill:none;stroke:#fff;stroke-width:2.5}
 </style>
 <nav id="tabs" role="tablist"><button role="tab" data-t="seance" aria-selected="true">Séance</button><button role="tab" data-t="plan" aria-selected="false">Plan</button><button role="tab" data-t="suivi" aria-selected="false">Suivi</button><button role="tab" data-t="rep" aria-selected="false">Repères</button><button id="bset">Réglages</button></nav>
 <style>
@@ -170,7 +173,7 @@ dialog .prof{height:110px}
 <p id="serr" role="alert" style="color:var(--hotink);margin:0"></p>
 <div class="row"><button class="go">Enregistrer</button><button type="button" id="sx">Annuler</button></div></form></dialog>
 
-<dialog id="dgr" aria-labelledby="gt" style="width:min(1100px,96vw)"><div class="p"><h2 id="gt"></h2><p id="ga" style="margin:0"></p><p class="leg"><span>Bande : consigne</span><span>Trait : vous</span><span class="up">orange, au-dessus</span><span class="down">bleu, en dessous</span></p><svg id="gsvg" class="gr" style="height:min(420px,55vh)" role="img" aria-label="Consigne et valeurs mesurées"></svg><div><button id="gx">Fermer</button></div></div></dialog>
+<dialog id="dgr" aria-labelledby="gt" style="width:min(1100px,96vw)"><div class="p"><h2 id="gt"></h2><p id="ga" style="margin:0"></p><div class="gp"><p class="leg" style="margin-bottom:8px"><span>Bande claire : consigne</span><span class="up">Orange : au-dessus</span><span class="down">Bleu : en dessous</span></p><svg id="gsvg" class="gr" style="height:min(440px,52vh)" role="img" aria-label="Consigne et valeurs mesurées"></svg></div><div><button id="gx">Fermer</button></div></div></dialog>
 
 <dialog id="dlog" aria-labelledby="lt"><form id="flog"><h2 id="lt">Séance terminée</h2>
 <div class="f2"><label>Date<input id="ldate" type="date" required></label><label>Durée (min)<input id="lmin" type="number" min="1" max="300" inputmode="numeric" required></label>
@@ -186,16 +189,16 @@ dialog .prof{height:110px}
 #play .mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:28px}
 #play.nogr .mid{grid-template-columns:1fr}#play.nogr{grid-template-rows:auto minmax(min-content,1fr) auto auto}
 #pname{font:700 clamp(26px,3.4vw,42px)/1 var(--h)}
-#pt{font:700 clamp(84px,14vw,170px)/.9 var(--h);font-variant-numeric:tabular-nums}#play.nogr #pt{font-size:clamp(110px,26vw,300px)}
+#pt{font:700 clamp(76px,11vw,136px)/.9 var(--h);font-variant-numeric:tabular-nums}#play.nogr #pt{font-size:clamp(110px,26vw,300px)}
 #pcue{font-size:clamp(17px,1.8vw,21px);margin:6px 0 0}
 #pt2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #pt2 div{border-top:3px solid #0b2627;padding-top:8px;font-size:17px}#pt2 strong{display:block;font:700 clamp(38px,6.4vw,76px)/1 var(--h);font-variant-numeric:tabular-nums}
 #pt2 .s{display:block;margin-top:6px;padding:5px 8px;border-radius:5px;font-weight:600;min-height:36px}#pt2 .s.ok{background:#0b2627;color:#fff}#pt2 .s.p1{background:#fff;color:#a83208}#pt2 .s.p2{background:#fff;color:#1560bd}
-#pgr{background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}#pgr .row{justify-content:space-between}#pgr button{min-height:44px;padding:4px 14px;font-size:16px}
-#psvg{height:clamp(150px,calc(100dvh - 530px),440px)}
+#pgr{display:flex;flex-direction:column;gap:8px}#pgr .gw{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,23%);gap:18px}#pgr .mw{border-left:1px solid #24434a;padding-left:16px}#pmini{height:calc(100% - 30px)}#pmt{margin:0 0 4px;font-size:16px;font-weight:600}#psvg{cursor:pointer}#pgr .row{justify-content:space-between}#pgr button{min-height:44px;min-width:52px;padding:4px 14px;font-size:20px}#pgr .row{gap:10px 20px}#pspan{font-weight:600;min-width:62px;text-align:center}
+#psvg{height:clamp(150px,calc(100dvh - 496px),560px)}
 #pinf{display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline;justify-content:space-between}#pinf p{margin:6px 0 0}
-#pbas{position:sticky;bottom:0;background:inherit;display:flex;gap:12px;align-items:center;padding-top:4px}#pbas .ct{flex:1.3}#pbas #ectl{flex:1;margin:0!important;gap:8px}#pbas #ectl button{padding-inline:12px}
-@media(max-width:1000px){#pbas{flex-direction:column;align-items:stretch}#pbas #ectl,#pbas .ct{flex:none}#psvg{height:clamp(180px,calc(100dvh - 620px),440px)}}
+#pbas{position:sticky;bottom:0;background:inherit;display:flex;gap:12px;align-items:center;padding-top:4px}#pbas .ct{flex:1.3}#pbas #ectl{flex:1;margin:0!important;gap:8px}#pbas #ectl button{padding-inline:12px}#es{font-size:17px!important}
+@media(max-width:1000px){#pbas{flex-direction:column;align-items:stretch}#pbas #ectl,#pbas .ct{flex:none}#psvg{height:clamp(230px,calc(100dvh - 720px),620px)}#pgr .gw{grid-template-columns:minmax(0,1fr)}#pgr .mw{border-left:0;padding:0}#pmini{height:96px}}
 #pprof{height:80px;position:relative}#pprof i{background:#0b262766}#pprof i.on{background:#0b2627}#pcur{position:absolute;top:-6px;bottom:0;width:3px;background:#fff}
 #play .ct{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:12px}#play .ct button{min-height:68px;font-size:21px}#pp{background:#0b2627;color:#fff;border-color:#0b2627}
 #pwarn{margin:0;font-size:16px;max-width:none}
@@ -204,7 +207,7 @@ dialog .prof{height:110px}
 <div id="play" role="dialog" aria-modal="true" aria-label="Séance en cours" hidden>
 <div class="hd"><span id="phd"></span><span class="row"><button id="psnd"></button><button id="pvoi" hidden></button><button id="pend">Terminer</button></span></div>
 <div class="mid"><div><div id="pname" aria-live="polite"></div><div id="pt" role="timer"></div><p id="pcue"></p></div><div id="pt2"></div></div>
-<div><div id="pgr"><div class="row"><p class="leg"><span>Bande : consigne</span><span>Trait : vous</span><span class="up">orange, au-dessus</span><span class="down">bleu, en dessous</span></p><button id="pvue">Zoom 5 min</button></div><svg id="psvg" class="gr" role="img" aria-label="Consigne et valeurs mesurées"></svg></div><div id="pprof" class="prof"></div><div id="pinf"><p id="pnext" style="font-size:19px;max-width:none"></p><p id="pwarn">Douleur thoracique, palpitations, malaise, essoufflement anormal : arrêtez et consultez.</p></div></div>
+<div><div id="pgr" class="gp"><div class="row"><p class="leg"><span>Bande claire : consigne</span><span class="up">Orange : au-dessus</span><span class="down">Bleu : en dessous</span></p><span class="row"><button id="pz0" aria-label="Voir plus large">−</button><span id="pspan" role="status"></span><button id="pz1" aria-label="Voir plus près">+</button></span></div><div class="gw"><svg id="psvg" class="gr" role="img" aria-label="Consigne et valeurs mesurées autour du moment présent"></svg><div class="mw"><p id="pmt"></p><svg id="pmini" class="gr mini" role="img" aria-label="Séance entière et position actuelle"></svg></div></div></div><div id="pprof" class="prof"></div><div id="pinf"><p id="pnext" style="font-size:19px;max-width:none"></p><p id="pwarn">Douleur thoracique, palpitations, malaise, essoufflement anormal : arrêtez et consultez.</p></div></div>
 <div id="pbas"><div id="ectl" class="row" hidden style="margin-bottom:10px"><button id="em">− 5 W</button><button id="ep">+ 5 W</button><button id="er">Relâcher la résistance</button><span id="es" style="font-size:19px;font-weight:600" role="status"></span></div>
 <div class="ct"><button id="pb">Bloc précédent</button><button id="pp">Pause</button><button id="pn">Bloc suivant</button></div></div>
 </div>
@@ -323,7 +326,7 @@ function draw(c){const s=S[run.id],T=s.d*60,x=c.x;
   const nx=s.g[c.i+1];$('pnext').textContent=nx?'Ensuite : '+nx.n+', '+(nx.s<60?nx.s+' s':nx.s/60+' min')+(k?'':', zone '+nx.z):'Dernier bloc de la séance';
   [...$('pprof').querySelectorAll('i')].forEach((e,i)=>e.classList.toggle('on',i===c.i))}
  const m=run.pos%900,drink=s.k!=='r'&&run.pos>=900&&m<25;$('pcue').textContent=drink?'Pensez à boire quelques gorgées. '+x.q:x.q;
- $('pt').textContent=mmss(c.a+x.s-run.pos);$('pcur').style.left=run.pos/T*100+'%';
+ $('pt').textContent=mmss(c.a+x.s-run.pos);$('pcur').style.left=run.pos/T*100+'%';graph();
  $('phd').textContent=ttl(s)+', reste '+mmss(T-run.pos);$('pp').textContent=run.on?'Pause':run.pos?'Reprendre':'Démarrer'}
 const UN={w:'W',c:'tr/min',h:'bpm'},LAG={w:15,c:15,h:90},BIN=2;
 const cad=x=>{const m=x.c.match(/\d+/g);return m?[+m[0],m[1]?+m[1]:null]:null};
@@ -337,32 +340,49 @@ const smooth=(a,i,n)=>{let s=0,k=0;for(let j=Math.max(0,i-n+1);j<=i;j++){const v
 function adh(s,tr){const o={};for(const f of['w','c','h']){let n=0,ok=0;const a=tr[f]||[];for(let i=0;i<a.length;i++){const v=smooth(a,i,tr.b<5?3:1),q=segAt(s.g,i*tr.b);if(v==null||!q||i*tr.b-q.a<LAG[f])continue;const b=band(f,q.x,nz(tr.t[i]));if(!b)continue;n++;if(!pos3(v,b))ok++}if(n>=5)o[f]=Math.round(ok/n*100)}return o}
 const adhT=o=>{const p=[];if(o)for(const[f,n]of[['w','puissance'],['c','cadence'],['h','pouls']])if(o[f]!=null)p.push(n+' '+(+o[f])+' %');return p.length?'Temps dans la cible : '+p.join(', '):''};
 const pack=(tr,k)=>{const o={b:tr.b*k};for(const f of['w','c','h','t']){const a=tr[f]||[];o[f]=[];for(let i=0;i<a.length;i+=k){const v=a.slice(i,i+k).map(nz).filter(x=>x!=null);o[f].push(v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):null)}}return o};
-function chart(el,s,tr,o){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const T=s.d*60,L=58,R=8,B=20,win=o.win,t0=win?Math.max(0,Math.min(T-300,o.pos-210)):0,t1=win?t0+300:T,X=t=>L+(t-t0)/(t1-t0)*(W-L-R),lh=(H-B)/3,b=tr.b;
+// verdict avec tolérance pendant les transitions : le pouls et la puissance ne changent pas instantanément
+const judge=(f,z,v,b,el)=>{const k=pos3(v,b);return k===2&&el<LAG[f]||k===1&&z<3&&el<LAG[f]?0:k};
+const LC={w:'#b9a2ff',c:'#6fe0a6',h:'#ff86a8'};
+// t0 et t1 peuvent dépasser la séance : le repère « maintenant » reste ainsi fixe et la courbe défile
+function chart(el,s,tr,o){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const T=s.d*60,mini=o.mini,t0=o.t0??0,t1=o.t1??T,L=mini?0:78,R=mini?0:6,B=mini?0:24,b=tr.b,X=t=>L+(t-t0)/(t1-t0)*(W-L-R);
  const tw=t=>{const v=nz(tr.t[Math.floor(t/b)]);if(v)return v;const q=segAt(s.g,t);return o.live&&q?zw(q.x.z):null};
- let mw=60;for(let t=0;t<T;t+=10)mw=Math.max(mw,(tw(t)||0)*1.3);
- const lanes=[['w','Watts',20,Math.ceil(mw/10)*10],['c','Tr/min',60,112],['h','Pouls',80,Math.round(hm()/10)*10]];let out='';
- const step=win?60:s.d>60?900:600;for(let t=Math.ceil(t0/step)*step;t<=t1;t+=step){const x=X(t);out+=`<line class="ax" x1="${x}" x2="${x}" y1="0" y2="${H-B}"/><text x="${x}" y="${H-4}" text-anchor="${t===t0?'start':t>=t1?'end':'middle'}">${t/60} min</text>`}
- lanes.forEach(([f,n,lo,hi],k)=>{const y0=k*lh+6,y1=(k+1)*lh-6,Y=v=>y1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(y1-y0);
-  out+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y1}" y2="${y1}"/><text class="nm" x="0" y="${y0+13}">${n}</text>`;
-  let c=null;const fl=()=>{if(c&&c.k){const q=c.b,t=Y(q[1]??hi),m=Y(q[0]??lo);out+=`<rect class="bd" x="${X(c.s)}" y="${t}" width="${Math.max(0,X(c.e)-X(c.s))}" height="${Math.max(3,m-t)}"/>`;if(X(c.e)-X(c.s)>64&&f!=='h'){const lab=f==='w'?c.w:q[1]?q[0]+'-'+q[1]:q[0]+'+';out+=`<text x="${X(c.s)+5}" y="${Math.max(y0+11,t-4)}">${lab}</text>`}}};
-  for(let t=Math.floor(t0/b)*b;t<t1;t+=b){const q=segAt(s.g,t);if(!q)break;const w=f==='w'?tw(t):0,bd=band(f,q.x,w),ky=bd?bd.join()+(f==='w'?w:''):'';if(!c||c.k!==ky){fl();c={k:ky,b:bd,s:Math.max(t,t0),w}}c.e=Math.min(t+b,t1)}fl();
-  const a=tr[f]||[],sm=b<5?(win?2:5):1,P=['','',''];let pv=null,st=Math.max(1,win?1:Math.floor((t1-t0)/b/(W/2)));
-  for(let i=Math.floor(t0/b);i<=Math.min(a.length-1,t1/b);i+=st){const v=smooth(a,i,sm);if(v==null){pv=null;continue}const t=i*b+b/2,q=segAt(s.g,t),x=X(Math.max(t0,t)).toFixed(1),y=Y(v).toFixed(1),z=q?pos3(v,band(f,q.x,f==='w'?tw(t):0)):0;if(pv)P[z]+=`M${pv}L${x} ${y}`;pv=x+' '+y}
-  P.forEach((d,z)=>{if(d)out+=`<path class="p${z}" d="${d}"/>`})});
- if(o.live)out+=`<line class="now" x1="${X(o.pos)}" x2="${X(o.pos)}" y1="0" y2="${H-B}"/>`;
+ const a0=Math.max(0,Math.floor(t0/b)*b),a1=Math.min(T,t1),big=!mini&&o.focus;let out='',y=0;
+ if(!mini){const sp=t1-t0,step=sp<=150?30:sp<=330?60:sp<=660?120:s.d>60?900:600;for(let t=Math.ceil(Math.max(0,t0)/step)*step;t<=a1;t+=step){const x=X(t);if(x<L)continue;out+=`<line class="ax" x1="${x}" x2="${x}" y1="0" y2="${H-B}"/>`;if(x>L+22&&x<W-R-22||t1===T)out+=`<text x="${x}" y="${H-5}" text-anchor="${x<L+22?'start':x>W-R-22?'end':'middle'}">${Math.floor(t/60)}${t%60?':'+t%60:' min'}</text>`}}
+ for(const[f,n]of[['w','Watts'],['c','Cadence'],['h','Pouls']]){const lh=(H-B)*(big?(big===f?.56:.22):1/3),y0=y+(mini?4:7),y1=y+lh-(mini?4:7);y+=lh;const a=tr[f]||[],sm=b<5?(mini?8:4):1;
+  // paliers de consigne visibles
+  const C=[];let lo=1e9,hi=-1e9,c=null;for(let t=a0;t<a1;t+=b){const q=segAt(s.g,t);if(!q)break;const w=f==='w'?tw(t):0,bd=band(f,q.x,w),ky=bd?bd.join()+w:'-';if(!c||c.k!==ky){c={k:ky,b:bd,w,s:t};C.push(c)}c.e=Math.min(t+b,a1)}
+  for(const q of C)if(q.b){lo=Math.min(lo,q.b[0]??q.b[1]-22);hi=Math.max(hi,q.b[1]??q.b[0]+12)}if(hi<lo){lo=f==='h'?90:f==='c'?75:40;hi=lo+20}
+  const st=Math.max(1,Math.floor((a1-a0)/b/((W-L)/(mini?2:3)))),P=[];let vl=lo,vh=hi;
+  for(let i=Math.floor(a0/b);i<a.length&&i*b<=a1;i+=st){const v=smooth(a,i,sm);if(v!=null){vl=Math.min(vl,v);vh=Math.max(vh,v)}P.push([Math.min(i*b+b/2,o.live?o.pos:1e9),v])}
+  lo=Math.floor((Math.max(vl,lo-35)-9)/10)*10;hi=Math.ceil((Math.min(vh,hi+35)+9)/10)*10;
+  const Y=v=>y1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(y1-y0);
+  for(const q of C)if(q.b){const x0=X(Math.max(q.s,t0)),x1=X(q.e),u=Y(q.b[1]??hi),d=Y(q.b[0]??lo);out+=`<rect class="bd" x="${x0}" y="${u}" width="${Math.max(0,x1-x0)}" height="${Math.max(2,d-u)}"/>`;if(!mini){if(q.b[1]!=null)out+=`<path class="be" d="M${x0} ${u}H${x1}"/>`;if(q.b[0]!=null)out+=`<path class="be" d="M${x0} ${d}H${x1}"/>`}}
+  let cv='',dv=['','',''],pr=null,run_=[];const ar=()=>{if(run_.length>1){const g=run_;cv+=`M${g[0][0]} ${g[0][1]}`;let m='';for(let i=1;i<g.length-1;i++)m+=`Q${g[i][0]} ${g[i][1]} ${(+g[i][0]+ +g[i+1][0])/2} ${(+g[i][1]+ +g[i+1][1])/2}`;m+=`L${g.at(-1)[0]} ${g.at(-1)[1]}`;cv+=m;if(!mini)out+=`<path class="ar" fill="${LC[f]}" d="M${g[0][0]} ${y1}L${g[0][0]} ${g[0][1]}${m}L${g.at(-1)[0]} ${y1}Z"/>`}run_=[]};
+  for(const[t,v]of P){if(v==null){ar();pr=null;continue}const q=segAt(s.g,Math.min(t,T-1)),x=X(Math.max(t0,t)).toFixed(1),yy=Y(v).toFixed(1),bd=band(f,q.x,f==='w'?tw(t):0),z=judge(f,q.x.z,v,bd,t-q.a);run_.push([x,yy]);if(pr&&z){const e=Y(z===1?bd[1]:bd[0]).toFixed(1);dv[z]+=`M${pr[0]} ${e}L${pr[0]} ${z===1?Math.min(pr[1],e):Math.max(pr[1],e)}L${x} ${yy}L${x} ${e}Z`}pr=[x,yy]}ar();
+  for(const z of[1,2])if(dv[z])out+=`<path class="d${z}" d="${dv[z]}"/>`;if(cv)out+=`<path class="cv" stroke="${LC[f]}" d="${cv}"/>`;
+  if(!mini){const nw=C.find(q=>o.pos>=q.s&&o.pos<q.e),lab=q=>!q||!q.b?'libre':f==='w'?q.w+' W':q.b[0]==null?'< '+q.b[1]:q.b[1]==null?q.b[0]+' +':q.b[0]+'-'+q.b[1];
+   out+=`<text x="0" y="${y0+14}" style="fill:${LC[f]}">${n}</text>`;if(o.live&&nw)out+=`<text class="tg" x="0" y="${y0+36}">${lab(nw)}</text>`;
+   // prochaine consigne annoncée là où elle commence
+   C.forEach((q,i)=>{if(i&&q.b&&(!o.live||q.s>o.pos)&&X(q.e)-X(q.s)>(o.live?0:70)&&W-X(q.s)>64){const u=Y(q.b[1]??hi);out+=`<text class="tg" x="${X(q.s)+7}" y="${u-6<y0+12?Math.min(y1-4,Y(q.b[0]??lo)+17):u-6}">${lab(q)}</text>`}});
+   if(pr&&o.live)out+=`<circle cx="${pr[0]}" cy="${pr[1]}" r="8" fill="${LC[f]}" stroke="#fff" stroke-width="3"/>`}
+  if(y<H-B-2)out+=`<line class="ax" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`}
+ if(o.live&&!mini)out+=`<line class="now" x1="${X(o.pos)}" x2="${X(o.pos)}" y1="0" y2="${H-B}"/>`;
+ if(mini){const u=Math.max(2,X(Math.max(0,o.w0))),v=Math.min(W-2,X(Math.min(T,o.w1)));out+=`<rect class="veil" x="0" y="0" width="${u}" height="${H}"/><rect class="veil" x="${v}" y="0" width="${Math.max(0,W-v)}" height="${H}"/><line class="now" x1="${X(o.pos)}" x2="${X(o.pos)}" y1="0" y2="${H}"/><rect class="win" x="${u}" y="2" width="${Math.max(6,v-u)}" height="${H-4}" rx="5"/>`}
  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=out}
-let vue=LS('vue')||false;
+const SP=[2,5,10,20];let spi=LS('span')??1,foc=LS('foc')||null,mt=0;
+// 60 % de la fenêtre pour ce qui vient de se passer, 40 % pour ce qui arrive
+function graph(f){if(!run||S[run.id].k==='r')return;const s=S[run.id],sp=SP[spi]*60,t0=run.pos-sp*.6,t1=run.pos+sp*.4;chart($('psvg'),s,run.tr,{live:true,pos:run.pos,t0,t1,focus:foc});
+ const n=Date.now();if(f||n-mt>2000){mt=n;$('pspan').textContent=SP[spi]+' min';$('pz0').disabled=spi===SP.length-1;$('pz1').disabled=!spi;$('pmt').textContent='Séance : '+Math.floor(run.pos/60)+' min sur '+s.d;chart($('pmini'),s,run.tr,{live:true,mini:true,pos:run.pos,w0:t0,w1:t1})}}
 const TL=[['w','lw','Puissance (W)'],['c','lc','Cadence (tr/min)'],['h','lh','Pouls (bpm)']];
-function tgt(k,t,x){$('play').classList.toggle('nogr',k);$('pgr').hidden=k;$('pprof').hidden=!k;if(k)return;$('pt2').innerHTML=TL.map(([f,i,n])=>`<div>${n}<strong id="${i}">–</strong><span id="${i}t"></span><span class="s" id="${i}s"></span></div>`).join('');live()}
+function tgt(k,t,x){$('play').classList.toggle('nogr',k);$('pgr').hidden=k;$('pprof').hidden=!k;if(k)return;$('pt2').innerHTML=TL.map(([f,i,n])=>`<div>${n}<strong id="${i}">–</strong><span id="${i}t"></span><span class="s" id="${i}s"></span></div>`).join('');live();mt=0}
 function live(){const V={w:val('w'),c:val('c'),h:val('hr')},s=v=>v==null?'–':Math.round(v);$('vhr').textContent=s(V.h);$('vw').textContent=s(V.w);$('vc').textContent=s(V.c);
  if(!run||!$('lh')||S[run.id].k==='r')return;const a=at();if(!a)return;const el=run.pos-a.a,i=Math.floor(run.pos/BIN);
  for(const[f,d]of TL){const tg=f==='w'?zw(a.x.z):0,b=band(f,a.x,tg),e=$(d+'s');$(d).textContent=s(V[f]);
   $(d+'t').textContent=f==='w'?'Consigne '+tg:f==='c'?(b?'Consigne '+a.x.c:'Consigne libre'):b?(b[0]==null?'Consigne : sous '+b[1]:'Consigne '+b[0]+' à '+b[1]):'Au ressenti : '+Z[a.x.z].t.toLowerCase();
   const sm=smooth(run.tr[f],i,3)??smooth(run.tr[f],i-1,3),v=V[f]==null?null:sm??V[f];let t='',c='s';
-  if(v==null)t='Pas de signal';else if(!b)t='Libre';else{const z=pos3(v,b);if(!z){t='Dans la cible';c='s ok'}else if(z===2&&el<LAG[f])t='En transition';else{const g=f==='w'?Math.abs(v-tg):z===1?v-b[1]:b[0]-v;t=(z===1?'▲ ':'▼ ')+Math.max(1,Math.round(g))+(z===1?' au-dessus':' en dessous');c='s p'+z}}
+  if(v==null)t='Pas de signal';else if(!b)t='Libre';else{const z=pos3(v,b);if(!z){t='Dans la cible';c='s ok'}else if(!judge(f,a.x.z,v,b,el))t='En transition';else{const g=f==='w'?Math.abs(v-tg):z===1?v-b[1]:b[0]-v;t=(z===1?'▲ ':'▼ ')+Math.max(1,Math.round(g))+(z===1?' au-dessus':' en dessous');c='s p'+z}}
   e.textContent=t;e.className=c}
- if($('pcue').dataset.h!==a.x.q)$('pcue').dataset.h=a.x.q;
- const now=Date.now();if(now-(live.t||0)>1900||live.f){live.t=now;live.f=false;chart($('psvg'),S[run.id],run.tr,{live:true,pos:run.pos,win:vue})}}
+}
 function labels(){$('psnd').textContent=snd?'Bips : oui':'Bips : non';$('pvoi').textContent=voi?'Voix : oui':'Voix : non';$('pvoi').hidden=!tts;$('pend').textContent='Terminer'}
 function close(){clearInterval(tm);unlock();if(tts)try{tts.stop()}catch(e){}run=null;keep();free();$('play').hidden=true;document.body.style.overflow=''}
 const put=(k,f,v)=>{if(v==null)return;const q=(run.acc[k]=run.acc[k]||{}),e=(q[f]=q[f]||[0,0]);e[0]+=v;e[1]++};
@@ -396,7 +416,7 @@ async function setW(w){w=Math.round(Math.max(rng?rng[0]:0,Math.min(w,E.max,rng?r
 async function free(){const had=cur!==null;cur=null;eng=false;if(!ctl||!had)return;try{await own();await cmd([17,0,0,0,0,40,20])}catch(e){try{await cmd([5,...u16(Math.max(30,rng?rng[0]:0))])}catch(x){}fail(e)}}
 const zw=z=>Math.max(30,Math.min(E.max,E.w[z]-((run&&run.off&&run.off[z])||0)));
 const piloted=()=>run&&E.on&&S[run.id].k!=='r';
-function est(){const a=run&&at();let t='';if(piloted()&&a){const o=(run.off&&run.off[a.x.z])||0;t=!ctl?'KICKR non connecté : pas de pilotage':held?(emsg||'Résistance relâchée'):!run.on?'En pause, résistance relâchée':eng&&cur!=null?'Consigne '+cur+' W'+(o?' (baissée de '+o+' W, pouls)':''):'Pédalez à plus de 60 tr/min pour engager '+zw(a.x.z)+' W'}
+function est(){const a=run&&at();let t='';if(piloted()&&a){const o=(run.off&&run.off[a.x.z])||0;t=!ctl?'KICKR non connecté : pas de pilotage':held?(emsg||'Résistance relâchée'):!run.on?'En pause, résistance relâchée':eng&&cur!=null?'Consigne '+cur+' W'+(o?' (pouls : −'+o+')':''):'Pédalez à plus de 60 tr/min pour engager '+zw(a.x.z)+' W'}
  $('es').textContent=t;$('ectl').hidden=!piloted();$('er').textContent=held?'Reprendre le pilotage':'Relâcher la résistance';$('est').textContent=tst?'Essai en cours : '+cur+' W':emsg}
 function ctrl(){ // appelée chaque seconde
  if(!piloted()||!ctl||held||!run.on){if(!tst&&cur!==null&&ctl)free();low=okc=0;return est()}
@@ -468,8 +488,10 @@ showD();setInterval(live,500);
 $('tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t)tab(t)});
 function tab(t){document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==t);document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));scrollTo(0,0)}
 tab('seance');
-const lv=()=>$('pvue').textContent=vue?'Séance entière':'Zoom 5 min';lv();$('pvue').onclick=()=>{vue=!vue;LS('vue',vue);lv();live.f=true;live()};
-addEventListener('resize',()=>{live.f=true});eshow();setInterval(ctrl,1000);
+const zoom=d=>{spi=Math.max(0,Math.min(SP.length-1,spi+d));LS('span',spi);graph(true)};$('pz0').onclick=()=>zoom(1);$('pz1').onclick=()=>zoom(-1);
+// toucher une courbe l'agrandit, la toucher à nouveau rétablit les trois
+$('psvg').onclick=e=>{const R=$('psvg').getBoundingClientRect(),H=R.height-24,y=(e.clientY-R.top)/H;let a=0,k='h';for(const f of['w','c','h']){a+=foc?(foc===f?.56:.22):1/3;if(y<a){k=f;break}}foc=foc===k?null:k;LS('foc',foc);graph(true)};
+addEventListener('resize',()=>graph(true));eshow();setInterval(ctrl,1000);
 
 /* voix, sauvegarde, hors ligne */
 if('speechSynthesis'in window)tts={speak:t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u);return Promise.resolve()},stop:()=>speechSynthesis.cancel()};
